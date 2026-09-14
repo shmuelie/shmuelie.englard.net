@@ -51,6 +51,12 @@ export const contactPoints = [
     },
     {
         "@type": "ContactPoint",
+        contactType: "PowerShell Gallery",
+        url: "https://www.powershellgallery.com/profiles/shmuelie",
+        identifier: "shmuelie"
+    },
+    {
+        "@type": "ContactPoint",
         contactType: "Instagram",
         url: "https://www.instagram.com/shmuelienglard",
         identifier: "shmuelienglard"
