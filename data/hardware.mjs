@@ -8,7 +8,7 @@ export const desktops = [
             { type: "Motherboard", name: "ASUS PRIME Z790-P WIFI D4", url: "https://www.asus.com/us/motherboards-components/motherboards/prime/prime-z790-p-wifi-d4/" },
             { type: "Case", name: "be quiet! Dark Base PRO 901 Black", url: "https://www.bequiet.com/en/case/4425" },
             { type: "PSU", name: "Corsair HX1000i", url: "https://www.corsair.com/us/en/p/psu/cp-9020074-na/hxi-series-hx1000i-high-performance-atx-power-supply-1000-watt-80-plus-platinum-certified-psu-cp-9020074-na" },
-            { type: "CPU", name: "Intel Core i9-13900K", url: "https://ark.intel.com/content/www/us/en/ark/products/230496/intel-core-i913900k-processor-36m-cache-up-to-5-80-ghz.html" },
+            { type: "CPU", name: "Intel Core i9-14900S", url: "https://www.intel.com/content/www/us/en/products/sku/237504/intel-core-i9-processor-14900ks-36m-cache-up-to-6-20-ghz/specifications.html" },
             { type: "Memory", name: "128GB (4 x Team T-FORCE ZEUS 32GB) DDR4-3200", url: "https://www.teamgroupinc.com/en/product/zeus-ddr4" },
             { type: "Storage", name: "2x Rocket NVMe 4.0 SSD 2TB in RAID 0", url: "https://sabrent.com/products/sb-rocket-nvme4-2tb" },
             { type: "Video Card", name: "Dell GeForce RTX 3090" },
