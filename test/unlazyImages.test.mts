@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { unlazyImages } from '../gulp/unlazyImages.mjs';
+import { unlazyImages } from '../src/drop-in-blog/unlazyImages.js';
 
 test('unlazyImages moves data-lazy-load URL into src', () => {
     const html = '<img src="placeholder.gif" data-lazy-load="https://cdn.example.com/real.jpg" />';

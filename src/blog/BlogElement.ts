@@ -6,6 +6,7 @@ import { register, unregister, ProviderCallback } from 'https://unpkg.com/hashed
 import { Blog } from '../drop-in-blog/Blog.js'
 import { Post } from '../drop-in-blog/Post.js'
 import { PostSummary } from '../drop-in-blog/PostSummary.js'
+import { unlazyImages } from '../drop-in-blog/unlazyImages.js'
 
 @customElement('blog-element')
 export class BlogElement extends LitElement {
@@ -51,10 +52,18 @@ export class BlogElement extends LitElement {
             max-height: 100px;
         }
 
-        section.blog-posts wa-card h2 {
+        section.blog-posts wa-card h2 button {
+            max-width: 100%;
+            overflow: hidden;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
             text-overflow: ellipsis;
-            overflow-x: clip;
             white-space: nowrap;
+            cursor: pointer;
         }
 
         section.blog-post {
@@ -62,9 +71,15 @@ export class BlogElement extends LitElement {
         }
 
         section.blog-post .back-button {
+            align-self: center;
             cursor: pointer;
-            font-size: 1.2em;
+            padding: 0;
             margin-right: 8px;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            font-size: 1.2em;
         }
 
         section.blog-post h1 {
@@ -283,12 +298,15 @@ export class BlogElement extends LitElement {
     }
 
     private hashUpdated(state: Record<string, any>): void {
-        let page = state[this.currentPageId];
-        if (page === "") page = null;
-        let post = state[this.currentPostId];
-        if (post === "") post = null;
-        this.currentPage = page != null ? Number(page) : null;
-        this.currentPost = post != null ? Number(post) : null;
+        // History callbacks only include the keys that changed.
+        if (this.currentPageId in state) {
+            const page = state[this.currentPageId];
+            this.currentPage = page == null || page === "" ? null : Number(page);
+        }
+        if (this.currentPostId in state) {
+            const post = state[this.currentPostId];
+            this.currentPost = post == null || post === "" ? null : Number(post);
+        }
         this._load();
     }
 
@@ -312,8 +330,8 @@ export class BlogElement extends LitElement {
                 }
             }
 
-            const currentPage = this.currentPage ?? 0;
-            const response = await this.blogApi.getPosts({ page: currentPage });
+            // Keep existing hash links zero-based; the API numbers pages from 1.
+            const response = await this.blogApi.getPosts({ page: (this.currentPage ?? 0) + 1 });
             if (generation !== this.loadGeneration) {
                 return;
             }
@@ -350,12 +368,12 @@ export class BlogElement extends LitElement {
         return html`
         <section class="blog-post">
             <h1>
-                <span class="back-button" @click=${() => this.currentPost = null}>←</span>
+                <button type="button" class="back-button" aria-label="Back to posts" @click=${() => this.currentPost = null}>←</button>
                 <span>${post.title}</span>
             </h1>
             <img src="${post.featuredImage ?? ''}" alt="${post.title ?? ''}" />
             <time datetime="${post.publishedAt ?? ''}">${post.publishedAt ? new Date(post.publishedAt).toLocaleString() : ''}</time>
-            <article>${unsafeHTML(DOMPurify.sanitize(post.content ?? ''))}</article>
+            <article>${unsafeHTML(DOMPurify.sanitize(unlazyImages(post.content ?? '')))}</article>
         </section>`;
     }
 
@@ -370,7 +388,7 @@ export class BlogElement extends LitElement {
                     @click=${() => this.currentPost = Number(post.id?.toString() ?? '0')}>
                     <img slot="media" itemprop="image" src="${post.featuredImage ?? ''}" alt="${post.title ?? ''}" />
                     <div>
-                        <h2 itemprop="headline">${post.title}</h2>
+                        <h2 itemprop="headline"><button type="button">${post.title}</button></h2>
                         <time datetime="${post.publishedAt ?? ''}">${post.publishedAt ? new Date(post.publishedAt).toLocaleString() : ''}</time>
                         <p itemprop="abstract">${post.summary}</p>
                     </div>

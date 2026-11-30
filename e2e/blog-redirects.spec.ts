@@ -35,6 +35,21 @@ test('static /blog/<slug>/ serves Open Graph tags + article content without JS',
     expect(html).toContain('Welcome to the blog');
 });
 
+test.describe('static article without JavaScript', () => {
+    test.use({ javaScriptEnabled: false, viewport: { width: 360, height: 240 } });
+
+    test('readers can scroll to the end of the static article', async ({ page }) => {
+        await installMocks(page);
+        await page.goto('/blog/hello-world/');
+
+        const endLink = page.getByRole('link', { name: 'Open the interactive version' });
+        await expect(endLink).not.toBeInViewport();
+        await page.mouse.move(150, 135);
+        await page.mouse.wheel(0, 1000);
+        await expect(endLink).toBeInViewport();
+    });
+});
+
 // Defense in depth: the generated static page ships a Content-Security-Policy
 // that only allows our own inline scripts (by hash) and re-emits CMS structured
 // data in a single controlled ld+json block.

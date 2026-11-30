@@ -45,7 +45,7 @@ export async function mockBlogApi(target: Page | BrowserContext): Promise<void> 
     const posts = loadFixturePosts();
 
     await target.route('https://api.dropinblog.com/**', async (route) => {
-        const { pathname } = new URL(route.request().url());
+        const { pathname, searchParams } = new URL(route.request().url());
 
         const slugMatch = pathname.match(/\/posts\/slug\/([^/]+)$/);
         if (slugMatch) {
@@ -62,9 +62,17 @@ export async function mockBlogApi(target: Page | BrowserContext): Promise<void> 
         }
 
         if (/\/posts$/.test(pathname)) {
+            const perPage = 2;
+            const currentPage = Math.max(1, Number(searchParams.get('page') ?? 1));
+            const start = (currentPage - 1) * perPage;
             await route.fulfill(jsonResponse({
-                posts,
-                pagination: { total: posts.length, per_page: 10, current_page: 0, last_page: 0 }
+                posts: posts.slice(start, start + perPage),
+                pagination: {
+                    total: posts.length,
+                    per_page: perPage,
+                    current_page: currentPage,
+                    last_page: Math.ceil(posts.length / perPage)
+                }
             }));
             return;
         }

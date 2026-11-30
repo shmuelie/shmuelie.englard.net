@@ -335,39 +335,46 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         assert.equal(window.location.hash, '#/theblogPost/77');
     });
 
-    it('updates current-page and reloads when paginating', async () => {
+    it('loads one-based API pages through the last page', async () => {
         routes.posts = (url) => {
-            const page = Number(url.searchParams.get('page') ?? '0');
+            const page = Number(url.searchParams.get('page'));
             return {
                 success: true,
                 code: 200,
-                data: { posts: [{ id: page * 10, title: `Page ${page}` }], pagination: { last_page: 3 } }
+                data: { posts: [{ id: page * 10, title: `Posts from page ${page}` }], pagination: { last_page: 3 } }
             };
         };
 
         const element = await createConfiguredElement();
 
         const buttons = () => element.shadowRoot.querySelectorAll<HTMLButtonElement>('.blog-pagination button');
-        assert.equal(element.shadowRoot.querySelector('.blog-pagination span')?.textContent?.trim(), 'Page 1 of 3');
+        const assertPage = (page: number) => {
+            assert.equal(element.shadowRoot.querySelector('.blog-pagination span')?.textContent?.trim(), `Page ${page} of 3`);
+            assert.equal(element.shadowRoot.querySelector('.blog-posts h2')?.textContent, `Posts from page ${page}`);
+        };
+        const turnPage = async (index: number) => {
+            const reloaded = nextChange(element);
+            buttons()[index].click();
+            await reloaded;
+            await element.updateComplete;
+        };
+
+        assertPage(1);
         assert.equal(buttons()[0].disabled, true, 'previous should be disabled on the first page');
 
-        // Next
-        let reloaded = nextChange(element);
-        buttons()[1].click();
-        await reloaded;
-        await element.updateComplete;
-
+        await turnPage(1);
+        assertPage(2);
         assert.equal(element.currentPage, 1);
-        assert.equal(element.shadowRoot.querySelector('.blog-pagination span')?.textContent?.trim(), 'Page 2 of 3');
 
-        // Previous
-        reloaded = nextChange(element);
-        buttons()[0].click();
-        await reloaded;
-        await element.updateComplete;
+        await turnPage(1);
+        assertPage(3);
+        assert.equal(buttons()[1].disabled, true, 'next should be disabled on the last page');
 
+        await turnPage(0);
+        assertPage(2);
+        await turnPage(0);
+        assertPage(1);
         assert.equal(element.currentPage, 0);
-        assert.equal(element.shadowRoot.querySelector('.blog-pagination span')?.textContent?.trim(), 'Page 1 of 3');
     });
 
     it('does not let a slow post-list load clobber a newer post selection', async () => {
