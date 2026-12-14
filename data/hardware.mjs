@@ -1,5 +1,10 @@
 /**
- * Desktop and server configurations.
+ * @typedef {import('../gulp/renderHardware.mts').HardwareSystem} HardwareSystem
+ */
+
+/**
+ * Desktop configurations.
+ * @type {HardwareSystem[]}
  */
 export const desktops = [
     {
@@ -13,7 +18,13 @@ export const desktops = [
             { type: "Storage", name: "2x Rocket NVMe 4.0 SSD 2TB in RAID 0", url: "https://sabrent.com/products/sb-rocket-nvme4-2tb" },
             { type: "Video Card", name: "Dell GeForce RTX 3090" },
             { type: "Operating System", name: "Windows 11 Pro 64-bit" },
-            { type: "Monitor", name: "2x V7 L27HAS2K-2NR and 27\" ViewFinity S60UA", url: "https://www.v7world.com/us/27-2k-qhd-2560x1440-ads-led-monitor.html" },
+            {
+                type: "Monitor",
+                entries: [
+                    { name: "2x V7 L27HAS2K-2NR", url: "https://www.v7world.com/us/27-2k-qhd-2560x1440-ads-led-monitor.html" },
+                    { name: "27\" ViewFinity S60UA" }
+                ]
+            },
             { type: "Mouse", name: "Kensington Expert Mouse® Wired Trackball", url: "https://www.kensington.com/p/products/electronic-control-solutions/trackball-products/expert-mouse-wired-trackball/" },
             { type: "Keyboard", name: "Everest Max", url: "https://mountainggshop.com/products/everest-max" },
             { type: "Headphones", name: "SteelSeries Arctis Nova Pro", url: "https://steelseries.com/gaming-headsets/arctis-nova-pro-wireless-xbox-pc" },
@@ -50,6 +61,10 @@ export const desktops = [
     }
 ];
 
+/**
+ * Server configurations.
+ * @type {HardwareSystem[]}
+ */
 export const servers = [
     {
         name: "Home Server",
@@ -57,11 +72,41 @@ export const servers = [
             { type: "Base", name: "HP Z8 G4 Workstation", url: "https://support.hp.com/us-en/product/details/hp-z8-g4-workstation/2399192" },
             { type: "CPU", name: "2x Intel® Xeon® Silver 4108", url: "https://ark.intel.com/content/www/us/en/ark/products/123544/intel-xeon-silver-4108-processor-11m-cache-1-80-ghz.html" },
             { type: "Memory", name: "216GB DDR4-2400 ECC RDIMM" },
-            { type: "Storage (NVMe)", name: "4x Samsung 970 EVO Plus 1TB, 2x WDC PC SN730 1TB, 2x Samsung PM981 1TB, Samsung PM981a 1TB, Samsung PM9A1 1TB, Samsung 960 EVO 1TB, Samsung PM981 256GB" },
-            { type: "Storage (SATA)", name: "2x Micron 1100 1TB, Samsung PM871b 1TB, Crucial MX500 1TB" },
-            { type: "Storage (HDD)", name: "Toshiba Enterprise 18TB, Seagate IronWolf Pro 20TB" },
+            {
+                type: "Storage (NVMe)",
+                entries: [
+                    { name: "4x Samsung 970 EVO Plus 1TB" },
+                    { name: "2x WDC PC SN730 1TB" },
+                    { name: "2x Samsung PM981 1TB" },
+                    { name: "Samsung PM981a 1TB" },
+                    { name: "Samsung PM9A1 1TB" },
+                    { name: "Samsung 960 EVO 1TB" },
+                    { name: "Samsung PM981 256GB" }
+                ]
+            },
+            {
+                type: "Storage (SATA)",
+                entries: [
+                    { name: "2x Micron 1100 1TB" },
+                    { name: "Samsung PM871b 1TB" },
+                    { name: "Crucial MX500 1TB" }
+                ]
+            },
+            {
+                type: "Storage (HDD)",
+                entries: [
+                    { name: "Toshiba Enterprise 18TB" },
+                    { name: "Seagate IronWolf Pro 20TB" }
+                ]
+            },
             { type: "AI Accelerator", name: "Qualcomm Cloud AI 100", url: "https://www.qualcomm.com/products/technology/processors/cloud-artificial-intelligence/cloud-ai-100" },
-            { type: "Video Card", name: "MSI GeForce RTX 2060 SUPER VENTUS, NVIDIA GeForce GTX 1080" },
+            {
+                type: "Video Card",
+                entries: [
+                    { name: "MSI GeForce RTX 2060 SUPER VENTUS" },
+                    { name: "NVIDIA GeForce GTX 1080" }
+                ]
+            },
             { type: "Operating System", name: "Proxmox Virtual Environment 9.1", url: "https://www.proxmox.com/en/proxmox-ve" }
         ]
     }

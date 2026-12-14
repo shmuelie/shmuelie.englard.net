@@ -111,7 +111,13 @@
                                         <template data-type="DesktopItem">
                                             <tr>
                                                 <td data-field="type"></td>
-                                                <td><a data-field="url" target="_blank" rel="noopener"><span data-field="name"></span></a></td>
+                                                <td>
+                                                    <ul data-field="entries">
+                                                        <template data-type="HardwareEntry">
+                                                            <li><a data-field="url" target="_blank" rel="noopener"><span data-field="name"></span></a></li>
+                                                        </template>
+                                                    </ul>
+                                                </td>
                                             </tr>
                                         </template>
                                     </tbody>
@@ -132,7 +138,13 @@
                                         <template data-type="ServerItem">
                                             <tr>
                                                 <td data-field="type"></td>
-                                                <td><a data-field="url" target="_blank" rel="noopener"><span data-field="name"></span></a></td>
+                                                <td>
+                                                    <ul data-field="entries">
+                                                        <template data-type="HardwareEntry">
+                                                            <li><a data-field="url" target="_blank" rel="noopener"><span data-field="name"></span></a></li>
+                                                        </template>
+                                                    </ul>
+                                                </td>
                                             </tr>
                                         </template>
                                     </tbody>

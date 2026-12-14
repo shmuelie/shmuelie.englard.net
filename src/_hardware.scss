@@ -28,6 +28,7 @@ wa-tab-panel[name="hardware"] table {
 wa-tab-panel[name="hardware"] th,
 wa-tab-panel[name="hardware"] td {
     text-align: left;
+    vertical-align: top;
     padding: 4px 8px;
     border-bottom: 1px solid var(--wa-color-surface-border);
 }
@@ -40,6 +41,16 @@ wa-tab-panel[name="hardware"] td:first-child {
     white-space: nowrap;
     font-weight: 500;
     width: 1%;
+}
+
+wa-tab-panel[name="hardware"] td ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+wa-tab-panel[name="hardware"] td li + li {
+    margin-top: 2px;
 }
 
 @media (max-width: 480px) {

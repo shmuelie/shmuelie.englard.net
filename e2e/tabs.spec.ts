@@ -25,6 +25,29 @@ test('a #/rootTabs/<tab> hash restores the active tab on load', async ({ page })
     await expect(page.locator('wa-tab-panel[name="general"]')).toBeHidden();
 });
 
+test('the Hardware tab renders multi-entry categories as stacked lists with independent links', async ({ page }) => {
+    await installMocks(page);
+
+    await page.goto('/#/rootTabs/hardware');
+    await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
+    await expect(page.locator('wa-tab-panel[name="hardware"]')).toBeVisible();
+
+    const monitorRow = page.locator('wa-tab-panel[name="hardware"] section.desktops tr', {
+        has: page.locator('td:first-child', { hasText: /^Monitor$/ }),
+    });
+    const monitorEntries = monitorRow.locator('td:nth-child(2) ul > li');
+    await expect(monitorEntries).toHaveCount(2);
+    await expect(monitorEntries.nth(0).locator('a')).toHaveText('2x V7 L27HAS2K-2NR');
+    await expect(monitorEntries.nth(0).locator('a')).toHaveAttribute('href', /v7world\.com/);
+    await expect(monitorEntries.nth(1)).toHaveText('27" ViewFinity S60UA');
+    await expect(monitorEntries.nth(1).locator('a')).toHaveCount(0);
+
+    const nvmeRow = page.locator('wa-tab-panel[name="hardware"] section.servers tr', {
+        has: page.locator('td:first-child', { hasText: /^Storage \(NVMe\)$/ }),
+    });
+    await expect(nvmeRow.locator('td:nth-child(2) ul > li')).toHaveCount(7);
+});
+
 // The Projects tab is rendered statically at build time from data/projects.mjs,
 // so it should navigate like the other tabs and show at least one project card.
 test('the Projects tab navigates and renders project cards', async ({ page }) => {
