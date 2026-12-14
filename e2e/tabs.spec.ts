@@ -39,13 +39,14 @@ test('the Hardware tab renders multi-entry categories as stacked lists with inde
     await expect(monitorEntries).toHaveCount(2);
     await expect(monitorEntries.nth(0).locator('a')).toHaveText('2x V7 L27HAS2K-2NR');
     await expect(monitorEntries.nth(0).locator('a')).toHaveAttribute('href', /v7world\.com/);
-    await expect(monitorEntries.nth(1)).toHaveText('27" ViewFinity S60UA');
-    await expect(monitorEntries.nth(1).locator('a')).toHaveCount(0);
+    await expect(monitorEntries.nth(1).locator('a')).toHaveText('27" ViewFinity S60UA');
+    await expect(monitorEntries.nth(1).locator('a')).toHaveAttribute('href', /samsung\.com/);
 
     const nvmeRow = page.locator('wa-tab-panel[name="hardware"] section.servers tr', {
         has: page.locator('td:first-child', { hasText: /^Storage \(NVMe\)$/ }),
     });
     await expect(nvmeRow.locator('td:nth-child(2) ul > li')).toHaveCount(7);
+    await expect(nvmeRow.locator('td:nth-child(2) ul > li > a')).toHaveCount(7);
 });
 
 // The Projects tab is rendered statically at build time from data/projects.mjs,
