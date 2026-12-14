@@ -34,22 +34,6 @@ export const desktops = [
         ]
     },
     {
-        name: "Intel® NUC 10 Performance Kit",
-        items: [
-            { type: "Base", name: "PPNUC10i3FNB", url: "https://cdrdv2-public.intel.com/841263/NUC10i357FN_TechProdSpec.pdf" },
-            { type: "Memory", name: "8GB (2 x Crucial 4GB DDR4-2400 SODIMM)", url: "https://www.crucial.com/memory/ddr4/ct4g4sfs824a" },
-            { type: "Storage", name: "128GB Intel SSD 760p", url: "https://www.intel.com/content/dam/www/public/us/en/documents/product-briefs/ssd-760p-product-brief.pdf" }
-        ]
-    },
-    {
-        name: "Intel® NUC Kit NUC6i7KYK",
-        items: [
-            { type: "Base", name: "NUC6i7KYK", url: "https://www.intel.com/content/www/us/en/products/sku/89187/intel-nuc-kit-nuc6i7kyk/specifications.html" },
-            { type: "Memory", name: "8GB (2 x Crucial 4GB DDR4-2400 SODIMM)", url: "https://www.crucial.com/memory/ddr4/ct4g4sfs824a" },
-            { type: "Storage", name: "128GB M.2 SSD 830S", url: "https://us.transcend-info.com/Products/No-982" }
-        ]
-    },
-    {
         name: "Lenovo ThinkPad X1 Yoga Gen 8",
         items: [
             { type: "Base", name: "ThinkPad X1 Yoga Gen 8 (14\" Intel)", url: "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_X1_Yoga_Gen_8?tab=spec" },
