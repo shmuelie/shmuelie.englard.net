@@ -71,16 +71,16 @@ export const servers = [
         items: [
             { type: "Base", name: "HP Z8 G4 Workstation", url: "https://support.hp.com/us-en/product/details/hp-z8-g4-workstation/16449803" },
             { type: "CPU", name: "2x Intel® Xeon® Silver 4108", url: "https://www.intel.com/content/www/us/en/products/sku/123544/intel-xeon-silver-4108-processor-11m-cache-1-80-ghz/specifications.html" },
-            { type: "Memory", name: "216GB DDR4-2400 ECC RDIMM" },
+            { type: "Memory", name: "232GB DDR4-2400 ECC RDIMM" },
             {
                 type: "Storage (NVMe)",
                 entries: [
                     { name: "4x Samsung 970 EVO Plus 1TB", url: "https://www.samsung.com/ie/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/" },
                     { name: "2x WDC PC SN730 1TB", url: "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/pc-sn730-nvme-ssd/product-brief-pc-sn730-nvme-ssd.pdf" },
-                    { name: "2x Samsung PM981 1TB", url: "https://www.techpowerup.com/ssd-specs/samsung-pm981-1-tb.d1220" },
-                    { name: "Samsung PM981a 1TB", url: "https://semiconductor.samsung.com/ssd/pc-ssd/pm981a/" },
-                    { name: "Samsung PM9A1 1TB", url: "https://semiconductor.samsung.com/ssd/pc-ssd/pm9a1/" },
-                    { name: "Samsung 960 EVO 1TB", url: "https://www.samsung.com/sg/memory-storage/nvme-ssd/960-evo-nvme-m-2-ssd-1tb-mz-v6e1t0bw/" },
+                    { name: "3x Samsung PM981 1TB", url: "https://www.techpowerup.com/ssd-specs/samsung-pm981-1-tb.d1220" },
+                    { name: "2x Samsung PM981a 1TB", url: "https://semiconductor.samsung.com/ssd/pc-ssd/pm981a/" },
+                    { name: "2x Samsung PM9A1 1TB", url: "https://semiconductor.samsung.com/ssd/pc-ssd/pm9a1/" },
+                    { name: "3x Samsung 960 EVO 1TB", url: "https://www.samsung.com/sg/memory-storage/nvme-ssd/960-evo-nvme-m-2-ssd-1tb-mz-v6e1t0bw/" },
                     { name: "Samsung PM981 256GB", url: "https://www.techpowerup.com/ssd-specs/samsung-pm981-256-gb.d1222" }
                 ]
             },
@@ -88,6 +88,8 @@ export const servers = [
                 type: "Storage (SATA)",
                 entries: [
                     { name: "2x Micron 1100 1TB", url: "https://www.micro-semiconductor.com/datasheet/59-MTFDDAV256TBN-1AR12TAYY.pdf" },
+                    { name: "Micron M600 1TB", url: "https://www.techpowerup.com/ssd-specs/micron-m600-1-tb.d1569" },
+                    { name: "SanDisk Ultra II 1TB", url: "https://downloads.sandisk.com/downloads/qsg/ultra2-ssd-datasheet.pdf" },
                     { name: "Samsung PM871b 1TB", url: "https://www.techpowerup.com/ssd-specs/samsung-pm871b-1-tb.d3056" },
                     { name: "Crucial MX500 1TB", url: "https://www.techpowerup.com/ssd-specs/crucial-mx500-1-tb.d945" }
                 ]
@@ -100,14 +102,8 @@ export const servers = [
                 ]
             },
             { type: "AI Accelerator", name: "Qualcomm Cloud AI 100", url: "https://www.qualcomm.com/products/technology/processors/cloud-artificial-intelligence/cloud-ai-100" },
-            {
-                type: "Video Card",
-                entries: [
-                    { name: "MSI GeForce RTX 2060 SUPER VENTUS", url: "https://us.msi.com/Graphics-Card/GeForce-RTX-2060-SUPER-VENTUS/Specification" },
-                    { name: "NVIDIA GeForce GTX 1080", url: "https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1080.html" }
-                ]
-            },
-            { type: "Operating System", name: "Proxmox Virtual Environment 9.1", url: "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview" }
+            { type: "Video Card", name: "MSI GeForce RTX 2060 SUPER VENTUS", url: "https://us.msi.com/Graphics-Card/GeForce-RTX-2060-SUPER-VENTUS/Specification" },
+            { type: "Operating System", name: "Proxmox Virtual Environment 9.3", url: "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview" }
         ]
     }
 ];
