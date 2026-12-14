@@ -6,8 +6,10 @@ import 'https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/components/card/card
 import 'https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/components/spinner/spinner.js'
 import 'https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/components/icon/icon.js'
 import { register } from 'https://unpkg.com/hashed-es6@1.0.3'
-import { openBlogPostFromQuery } from './index-helpers.js'
+import { initThemeToggle, openBlogPostFromQuery } from './index-helpers.js'
 import './blog/BlogElement.js'
+
+initThemeToggle(document.querySelector<HTMLButtonElement>("#theme-toggle"));
 
 const rootTabs = document.querySelector("wa-tab-group")!;
 const updateRootTabsState = register({

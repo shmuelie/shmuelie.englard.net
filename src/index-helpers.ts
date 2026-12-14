@@ -29,3 +29,49 @@ export function openBlogPostFromQuery(
     }
     return null;
 }
+
+export type ColorTheme = "light" | "dark";
+
+export function applyTheme(root: HTMLElement, theme: ColorTheme): void {
+    const isDark = theme === "dark";
+    root.classList.toggle("wa-dark", isDark);
+    root.classList.toggle("wa-light", !isDark);
+    root.style.colorScheme = theme;
+}
+
+export function initThemeToggle(
+    button: HTMLButtonElement | null,
+    root: HTMLElement = document.documentElement,
+    storage: Pick<Storage, "getItem" | "setItem"> | null = window.localStorage
+): void {
+    if (!button) {
+        return;
+    }
+
+    const syncButton = () => {
+        const isDark = root.classList.contains("wa-dark");
+        const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+        button.setAttribute("aria-label", label);
+        button.setAttribute("aria-pressed", String(isDark));
+        button.title = label;
+    };
+
+    syncButton();
+
+    button.addEventListener("click", () => {
+        const nextTheme: ColorTheme = root.classList.contains("wa-dark") ? "light" : "dark";
+        applyTheme(root, nextTheme);
+        try {
+            storage?.setItem("theme", nextTheme);
+        } catch {
+            // Ignore storage errors (e.g. private browsing restrictions).
+        }
+        syncButton();
+    });
+
+    if (typeof window.matchMedia === "function") {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+            syncButton();
+        });
+    }
+}

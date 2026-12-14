@@ -1,20 +1,33 @@
 header {
-    padding: 12pt;
+    padding: 16px;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     margin: 10px;
-    gap: 8px 12pt;
+    gap: 16px;
 }
 
 header > img {
     object-fit: cover;
     border-radius: 50%;
-    max-width: 135px;
-    max-height: 135px;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+header .header-info {
+    min-width: 0;
+    flex: 1;
 }
 
 header h1, header h2 {
     margin: 0;
+}
+
+header h2 {
+    font-size: var(--wa-font-size-l);
+    font-weight: 500;
+    color: var(--wa-color-text-quiet);
+    margin-bottom: 6px;
 }
 
 header a,
@@ -22,17 +35,69 @@ header span {
     display: table;
 }
 
+.theme-toggle {
+    align-self: flex-start;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--wa-color-surface-border);
+    border-radius: var(--wa-border-radius-m);
+    background: var(--wa-color-surface-default);
+    color: var(--wa-color-text-normal);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--wa-color-brand-fill-loud);
+    color: var(--wa-color-brand-fill-loud);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--wa-color-focus);
+    outline-offset: 2px;
+}
+
+.wa-light .theme-toggle .icon-sun,
+.wa-dark .theme-toggle .icon-moon {
+    display: none;
+}
+
 @media (max-width: 480px) {
     header {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 8pt;
+        padding: 10px;
         margin: 5px;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    header > img {
+        width: 64px;
+        height: 64px;
+    }
+
+    header h1 {
+        font-size: var(--wa-font-size-l);
+    }
+
+    header h2 {
+        font-size: var(--wa-font-size-s);
+        margin-bottom: 4px;
     }
 
     header a,
     header span {
         display: block;
+        font-size: var(--wa-font-size-xs);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .theme-toggle {
+        width: 32px;
+        height: 32px;
     }
 }

@@ -21,20 +21,34 @@
     </script>
     <script>
         (function () {
+            var storageKey = "theme";
             var query = window.matchMedia("(prefers-color-scheme: dark)");
+            function getStoredTheme() {
+                try {
+                    var value = window.localStorage.getItem(storageKey);
+                    return value === "dark" || value === "light" ? value : null;
+                } catch (e) {
+                    return null;
+                }
+            }
             function applyTheme(isDark) {
                 var root = document.documentElement;
                 root.classList.toggle("wa-dark", isDark);
                 root.classList.toggle("wa-light", !isDark);
                 root.style.colorScheme = isDark ? "dark" : "light";
             }
-            applyTheme(query.matches);
-            query.addEventListener("change", function (event) { applyTheme(event.matches); });
+            var stored = getStoredTheme();
+            applyTheme(stored ? stored === "dark" : query.matches);
+            query.addEventListener("change", function (event) {
+                if (!getStoredTheme()) {
+                    applyTheme(event.matches);
+                }
+            });
         })();
     </script>
-    <link rel="stylesheet" href="index.css" />
     <link rel="stylesheet" href="https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/styles/webawesome.css" />
     <link rel="stylesheet" href="https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/styles/themes/default.css" />
+    <link rel="stylesheet" href="index.css" />
     <meta property="og:title" content="Shmueli Yosef Englard" />
     <meta property="og:image" content="https://avatars0.githubusercontent.com/u/1119883?s=460&u=ff3333cb5414fe0726c7b91226ccda3cd65d4a4a&v=4" />
     <meta property="og:description" content="Senior Software Engineer working on the Microsoft Store App at Microsoft" />
@@ -44,13 +58,22 @@
 <body dir="ltr">
     <header class="card">
         <img itemprop="image" alt="Shmueli Englard" src="https://avatars0.githubusercontent.com/u/1119883?s=460&u=ff3333cb5414fe0726c7b91226ccda3cd65d4a4a&v=4" />
-        <div>
+        <div class="header-info">
             <h1 itemprop="name">Shmueli Yosef Englard</h1>
             <h2 itemprop="jobTitle">Senior Software Engineer</h2>
             <a itemprop="email" rel="me" href="mailto:shmueli.yosef@englard.net">shmueli.yosef@englard.net</a>
             <a itemprop="telephone" rel="me" href="tel:17177468354">+1 (717) 746-8354</a>
             <span itemprop="address">Seattle, Washington, United States</span>
         </div>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+        </button>
     </header>
     <main class="card">
         <wa-tab-group>
@@ -60,12 +83,14 @@
             <wa-tab slot="nav" panel="hardware">Hardware</wa-tab>
             <wa-tab-panel name="general">
                 <section>
-                    <a class="badge" target="_blank" href="https://github.com/shmuelie/shmuelie.englard.net" rel="noopener" title="GitHub Repo">
-                        <shieldio-badge message="GitHub Repo" color="181717" logocolor="FFFFFF" logo="GitHub" badgestyle="for-the-badge"></shieldio-badge>
-                    </a>
-                    <a class="badge" target="_blank" href="https://github.com/shmuelie/shmuelie.englard.net/actions/workflows/node.js.yml" rel="noopener" title="GitHub Workflow Status">
-                        <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/shmuelie/shmuelie.englard.net/node.js.yml?style=for-the-badge&logo=github&logoColor=FFFFFF" />
-                    </a>
+                    <div class="repo-badges">
+                        <a class="badge" target="_blank" href="https://github.com/shmuelie/shmuelie.englard.net" rel="noopener" title="GitHub Repo">
+                            <shieldio-badge message="GitHub Repo" color="181717" logocolor="FFFFFF" logo="GitHub" badgestyle="for-the-badge"></shieldio-badge>
+                        </a>
+                        <a class="badge" target="_blank" href="https://github.com/shmuelie/shmuelie.englard.net/actions/workflows/node.js.yml" rel="noopener" title="GitHub Workflow Status">
+                            <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/shmuelie/shmuelie.englard.net/node.js.yml?style=for-the-badge&logo=github&logoColor=FFFFFF" />
+                        </a>
+                    </div>
                     <h1>About me</h1>
                     <p>I work at Microsoft on the Microsoft Store App on Windows. I work primarily in C# and .NET but do plenty in C++ too and I've got a love/hate relationship with COM and WinRT.</p>
                 </section>
@@ -100,7 +125,7 @@
             </wa-tab-panel>
             <wa-tab-panel name="hardware">
                 <section class="desktops">
-                    <h1>Desktops</h1>
+                    <h1>Desktops &amp; Laptops</h1>
                     <div>
                         <template data-type="Desktop">
                             <wa-card>
@@ -127,7 +152,7 @@
                     </div>
                 </section>
                 <section class="servers">
-                    <h1>Home Server</h1>
+                    <h1>Servers</h1>
                     <div>
                         <template data-type="Server">
                             <wa-card>

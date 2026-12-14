@@ -34,3 +34,20 @@ test('.wa-dark / .wa-light toggle flips the Web Awesome color tokens', async ({ 
     expect(dark.link).not.toEqual(light.link);
     expect(dark.border).not.toEqual(light.border);
 });
+
+test('manual theme toggle flips the theme and persists across reloads', async ({ page }) => {
+    await installMocks(page);
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/wa-light/);
+
+    const toggle = page.locator('#theme-toggle');
+    await toggle.click();
+    await expect(page.locator('html')).toHaveClass(/wa-dark/);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/wa-dark/);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+});

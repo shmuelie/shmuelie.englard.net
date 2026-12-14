@@ -1,9 +1,11 @@
 h1 {
-    font-size: var(--wa-font-size-xx-large);
-    line-height: var(--wa-line-height-dense);
+    font-size: var(--wa-font-size-2xl);
+    line-height: var(--wa-line-height-condensed);
+    font-weight: 700;
 }
 
 h2 {
-    font-size: var(--wa-font-size-x-large);
-    line-height: var(--wa-line-height-dense);
+    font-size: var(--wa-font-size-xl);
+    line-height: var(--wa-line-height-condensed);
+    font-weight: 600;
 }

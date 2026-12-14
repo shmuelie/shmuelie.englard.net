@@ -1,23 +1,31 @@
 wa-tab-panel[name="hardware"] > section {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+wa-tab-panel[name="hardware"] > section:last-child {
+    margin-bottom: 0;
+}
+
+wa-tab-panel[name="hardware"] > section > h1 {
+    font-size: var(--wa-font-size-xl);
+    margin: 0 0 12px;
 }
 
 wa-tab-panel[name="hardware"] > section > div {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
     gap: 16px;
-    padding: 10px;
+    align-items: start;
 }
 
 wa-tab-panel[name="hardware"] wa-card {
+    --spacing: 16px;
     color: var(--wa-color-text-normal);
-    padding: 16px;
-    flex: 1 1 400px;
-    max-width: 600px;
 }
 
 wa-tab-panel[name="hardware"] wa-card h2 {
-    margin-top: 0;
+    font-size: var(--wa-font-size-l);
+    margin: 0 0 12px;
 }
 
 wa-tab-panel[name="hardware"] table {
@@ -29,7 +37,7 @@ wa-tab-panel[name="hardware"] th,
 wa-tab-panel[name="hardware"] td {
     text-align: left;
     vertical-align: top;
-    padding: 4px 8px;
+    padding: 6px 8px;
     border-bottom: 1px solid var(--wa-color-surface-border);
 }
 
@@ -49,20 +57,22 @@ wa-tab-panel[name="hardware"] td ul {
     padding: 0;
 }
 
+wa-tab-panel[name="hardware"] td li {
+    margin: 0;
+    padding: 0;
+}
+
 wa-tab-panel[name="hardware"] td li + li {
-    margin-top: 2px;
+    margin-top: 3px;
 }
 
 @media (max-width: 480px) {
     wa-tab-panel[name="hardware"] wa-card {
-        flex-basis: 100%;
-        max-width: none;
-        padding: 10px;
+        --spacing: 12px;
     }
 
     wa-tab-panel[name="hardware"] > section > div {
-        padding: 5px;
-        gap: 10px;
+        gap: 12px;
     }
 
     wa-tab-panel[name="hardware"] td:first-child {
@@ -71,7 +81,7 @@ wa-tab-panel[name="hardware"] td li + li {
 
     wa-tab-panel[name="hardware"] th,
     wa-tab-panel[name="hardware"] td {
-        padding: 4px 4px;
+        padding: 4px;
         font-size: 0.9em;
     }
 }

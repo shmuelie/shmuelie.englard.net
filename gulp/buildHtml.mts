@@ -100,6 +100,7 @@ function renderProjects(document: Document): void {
 
         if (project.url) {
             const link = document.createElement('a');
+            link.setAttribute('slot', 'footer');
             link.href = project.url as string;
             link.target = '_blank';
             link.rel = 'noopener';

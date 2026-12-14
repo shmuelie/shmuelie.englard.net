@@ -1,45 +1,39 @@
 wa-tab-panel[name="projects"] > section {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 wa-tab-panel[name="projects"] > section > div {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 16px;
-    padding: 10px;
 }
 
 wa-tab-panel[name="projects"] wa-card {
+    --spacing: 16px;
     color: var(--wa-color-text-normal);
-    padding: 16px;
-    flex: 1 1 400px;
-    max-width: 600px;
-    display: flex;
-    flex-flow: column;
+    height: 100%;
 }
 
-wa-tab-panel[name="projects"] wa-card h2 {
-    margin-top: 0;
-}
-
-wa-tab-panel[name="projects"] wa-card p {
+wa-tab-panel[name="projects"] wa-card::part(body) {
     flex: 1;
 }
 
-wa-tab-panel[name="projects"] wa-card a {
-    margin-top: 8px;
-    align-self: flex-start;
+wa-tab-panel[name="projects"] wa-card h2 {
+    font-size: var(--wa-font-size-l);
+    margin: 0 0 8px;
+}
+
+wa-tab-panel[name="projects"] wa-card p {
+    margin: 0;
+    color: var(--wa-color-text-quiet);
 }
 
 @media (max-width: 480px) {
     wa-tab-panel[name="projects"] wa-card {
-        flex-basis: 100%;
-        max-width: none;
-        padding: 10px;
+        --spacing: 12px;
     }
 
     wa-tab-panel[name="projects"] > section > div {
-        padding: 5px;
-        gap: 10px;
+        gap: 12px;
     }
 }

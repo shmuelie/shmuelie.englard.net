@@ -1,7 +1,7 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import jsdomGlobal from 'jsdom-global';
-import { parsePostSlug, openBlogPostFromQuery } from '../src/index-helpers.js';
+import { parsePostSlug, openBlogPostFromQuery, applyTheme, initThemeToggle } from '../src/index-helpers.js';
 
 let cleanup: (() => void) | undefined;
 
@@ -53,4 +53,34 @@ test('openBlogPostFromQuery does nothing when there is no blog element', () => {
 
     assert.equal(applied, null);
     assert.equal(activated, 0);
+});
+
+test('initThemeToggle flips theme classes, updates button aria state, and persists preference', () => {
+    const root = document.documentElement;
+    applyTheme(root, 'light');
+
+    const stored = new Map<string, string>();
+    const storage = {
+        getItem: (k: string) => stored.get(k) ?? null,
+        setItem: (k: string, v: string) => { stored.set(k, v); }
+    };
+
+    const button = document.createElement('button');
+    initThemeToggle(button, root, storage);
+
+    assert.equal(button.getAttribute('aria-pressed'), 'false');
+    assert.equal(button.getAttribute('aria-label'), 'Switch to dark mode');
+
+    button.click();
+    assert.equal(root.classList.contains('wa-dark'), true);
+    assert.equal(root.classList.contains('wa-light'), false);
+    assert.equal(stored.get('theme'), 'dark');
+    assert.equal(button.getAttribute('aria-pressed'), 'true');
+    assert.equal(button.getAttribute('aria-label'), 'Switch to light mode');
+
+    button.click();
+    assert.equal(root.classList.contains('wa-dark'), false);
+    assert.equal(root.classList.contains('wa-light'), true);
+    assert.equal(stored.get('theme'), 'light');
+    assert.equal(button.getAttribute('aria-pressed'), 'false');
 });

@@ -11,119 +11,145 @@ import { unlazyImages } from '../drop-in-blog/unlazyImages.js'
 @customElement('blog-element')
 export class BlogElement extends LitElement {
     static override styles = css`
-        section.blog-loading {
-            margin: 20px;
-        }
-
+        section.blog-loading,
         section.no-posts {
-            margin: 20px;
+            padding: 16px 0;
         }
 
         section.blog-posts > div {
-            display: flex;
-            flex-wrap: wrap;
-            padding-left: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            gap: 16px;
         }
 
         section.blog-posts wa-card {
-            color: var(--wa-color-neutral-700);
-            margin: 10px;
-            width: 40vw;
-            min-width: 250px;
-            max-width: 300px;
+            --spacing: 16px;
+            color: var(--wa-color-text-normal);
             cursor: pointer;
+            height: 100%;
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        section.blog-posts wa-card:hover {
+            box-shadow: var(--wa-shadow-m);
         }
 
         section.blog-posts wa-card img {
-            max-width: 300px;
             width: 100%;
-        }
-
-        section.blog-posts wa-card div {
-            padding: 0 10px 10px;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
         }
 
         section.blog-posts wa-card time {
+            display: block;
             font-style: italic;
+            font-size: var(--wa-font-size-s);
+            color: var(--wa-color-text-quiet);
+            margin-bottom: 8px;
         }
 
         section.blog-posts wa-card p {
-            overflow-y: auto;
-            max-height: 100px;
+            margin: 0;
+            color: var(--wa-color-text-quiet);
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        section.blog-posts wa-card h2 {
+            font-size: var(--wa-font-size-l);
+            line-height: var(--wa-line-height-condensed);
+            margin: 0 0 6px;
         }
 
         section.blog-posts wa-card h2 button {
             max-width: 100%;
-            overflow: hidden;
             padding: 0;
             border: 0;
             background: none;
             color: inherit;
             font: inherit;
             text-align: left;
-            text-overflow: ellipsis;
-            white-space: nowrap;
             cursor: pointer;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        section.blog-posts wa-card h2 button:focus-visible,
+        section.blog-post .back-button:focus-visible,
+        .blog-pagination button:focus-visible {
+            outline: 2px solid var(--wa-color-focus);
+            outline-offset: 2px;
+            border-radius: var(--wa-border-radius-s);
         }
 
         section.blog-post {
-            margin: 20px;
+            max-width: 72ch;
+            margin: 0 auto;
         }
 
         section.blog-post .back-button {
-            align-self: center;
+            flex-shrink: 0;
             cursor: pointer;
-            padding: 0;
-            margin-right: 8px;
-            border: 0;
+            padding: 4px 8px;
+            border: 1px solid var(--wa-color-surface-border);
+            border-radius: var(--wa-border-radius-m);
             background: none;
-            color: inherit;
+            color: var(--wa-color-text-normal);
             font: inherit;
-            font-size: 1.2em;
+            font-size: var(--wa-font-size-m);
+            line-height: 1;
+        }
+
+        section.blog-post .back-button:hover {
+            border-color: var(--wa-color-brand-fill-loud);
+            color: var(--wa-color-brand-fill-loud);
         }
 
         section.blog-post h1 {
             display: flex;
-            flex-wrap: wrap;
-        }
-
-        section.blog-post h1 span {
-            margin: auto;
+            align-items: center;
+            gap: 12px;
+            font-size: var(--wa-font-size-2xl);
+            line-height: var(--wa-line-height-condensed);
+            margin: 0 0 12px;
         }
 
         section.blog-post img {
-            border: 1px solid var(--wa-color-neutral-300);
-            border-radius: var(--wa-border-radius-medium);
-            box-shadow: var(--wa-shadow-small);
+            border: 1px solid var(--wa-color-surface-border);
+            border-radius: var(--wa-border-radius-m);
+            box-shadow: var(--wa-shadow-s);
             object-fit: cover;
             width: 100%;
-            max-height: 300px;
+            max-height: 360px;
+            margin-bottom: 12px;
         }
 
         section.blog-post a {
-            color: var(--wa-color-primary-600);
+            color: var(--wa-color-text-link);
         }
 
-        section.blog-post a:hover {
-            color: var(--wa-color-primary-700);
-        }
-
-        section.blog-post a:active {
-            color: var(--wa-color-primary-800);
-        }
-
-        section.blog-post a:focus {
-            color: var(--wa-color-primary-700);
+        section.blog-post a:hover,
+        section.blog-post a:active,
+        section.blog-post a:focus-visible {
+            color: var(--wa-color-brand-fill-loud);
         }
 
         section.blog-post a.badge {
             text-decoration: none !important;
-            display: block;
+            display: inline-block;
         }
 
         section.blog-post time {
             font-style: italic;
+            font-size: var(--wa-font-size-s);
+            color: var(--wa-color-text-quiet);
             display: block;
+            margin-bottom: 16px;
         }
 
         .blog-pagination {
@@ -131,26 +157,26 @@ export class BlogElement extends LitElement {
             justify-content: center;
             align-items: center;
             gap: 16px;
-            padding: 20px 10px;
+            padding: 20px 10px 4px;
         }
 
         .blog-pagination button {
             background: none;
-            border: 1px solid var(--wa-color-neutral-300);
-            border-radius: var(--wa-border-radius-medium);
-            color: var(--wa-color-primary-600);
+            border: 1px solid var(--wa-color-surface-border);
+            border-radius: var(--wa-border-radius-m);
+            color: var(--wa-color-text-link);
             cursor: pointer;
             padding: 6px 12px;
             font-size: 1em;
         }
 
         .blog-pagination button:hover:not(:disabled) {
-            color: var(--wa-color-primary-700);
-            border-color: var(--wa-color-primary-600);
+            color: var(--wa-color-brand-fill-loud);
+            border-color: var(--wa-color-brand-fill-loud);
         }
 
         .blog-pagination button:disabled {
-            opacity: 0.3;
+            opacity: 0.35;
             cursor: default;
         }
 
@@ -160,25 +186,11 @@ export class BlogElement extends LitElement {
 
         @media (max-width: 480px) {
             section.blog-posts wa-card {
-                width: calc(100% - 20px);
-                max-width: none;
-                min-width: 0;
-            }
-
-            section.blog-posts wa-card img {
-                max-width: none;
-            }
-
-            section.blog-posts > div {
-                padding-left: 0;
-            }
-
-            section.blog-post {
-                margin: 10px;
+                --spacing: 12px;
             }
 
             section.blog-post h1 {
-                font-size: 1.3em;
+                font-size: var(--wa-font-size-xl);
             }
         }
     `;
@@ -363,6 +375,16 @@ export class BlogElement extends LitElement {
         return this.renderPostList();
     }
 
+    private formatDate(value: string | undefined): string {
+        if (!value) {
+            return '';
+        }
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+            ? value
+            : date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
     private renderPost() {
         const post = this.post!;
         return html`
@@ -371,8 +393,8 @@ export class BlogElement extends LitElement {
                 <button type="button" class="back-button" aria-label="Back to posts" @click=${() => this.currentPost = null}>←</button>
                 <span>${post.title}</span>
             </h1>
-            <img src="${post.featuredImage ?? ''}" alt="${post.title ?? ''}" />
-            <time datetime="${post.publishedAt ?? ''}">${post.publishedAt ? new Date(post.publishedAt).toLocaleString() : ''}</time>
+            ${post.featuredImage ? html`<img src="${post.featuredImage}" alt="${post.title ?? ''}" />` : nothing}
+            <time datetime="${post.publishedAt ?? ''}">${this.formatDate(post.publishedAt)}</time>
             <article>${unsafeHTML(DOMPurify.sanitize(unlazyImages(post.content ?? '')))}</article>
         </section>`;
     }
@@ -386,10 +408,10 @@ export class BlogElement extends LitElement {
                     itemscope
                     itemtype="https://schema.org/BlogPosting"
                     @click=${() => this.currentPost = Number(post.id?.toString() ?? '0')}>
-                    <img slot="media" itemprop="image" src="${post.featuredImage ?? ''}" alt="${post.title ?? ''}" />
+                    ${post.featuredImage ? html`<img slot="media" itemprop="image" src="${post.featuredImage}" alt="${post.title ?? ''}" />` : nothing}
                     <div>
                         <h2 itemprop="headline"><button type="button">${post.title}</button></h2>
-                        <time datetime="${post.publishedAt ?? ''}">${post.publishedAt ? new Date(post.publishedAt).toLocaleString() : ''}</time>
+                        <time datetime="${post.publishedAt ?? ''}">${this.formatDate(post.publishedAt)}</time>
                         <p itemprop="abstract">${post.summary}</p>
                     </div>
                 </wa-card>`)}

@@ -10,11 +10,15 @@ a:active {
     color: var(--wa-color-brand-fill-loud);
 }
 
-a:focus {
+a:focus-visible {
     color: var(--wa-color-brand-fill-loud);
+    outline: 2px solid var(--wa-color-focus);
+    outline-offset: 2px;
+    border-radius: var(--wa-border-radius-s);
 }
 
 a.badge {
     text-decoration: none !important;
-    display: block;
+    display: inline-block;
+    line-height: 0;
 }
