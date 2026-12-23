@@ -3,6 +3,8 @@ import sourcemaps from 'gulp-sourcemaps'
 import KEYS from 'jsdom-global/keys.js'
 import { gulpDom } from './gulpDom.mts'
 import { renderHardwareSection } from './renderHardware.mts'
+import { renderProjectsSection } from './renderProjects.mts'
+import { withTemporaryGlobals } from './windowGlobals.mts'
 import { contactPoints } from '../data/contactPoints.mjs'
 import { desktops, servers } from '../data/hardware.mjs'
 import { projects } from '../data/projects.mjs'
@@ -15,24 +17,23 @@ import type { SimpleIconBadge, ShieldIOStaticBadge } from 'shieldsio-elements'
  * Changes input HTML DOM.
  */
 async function renderHtml(document: Document, window: DOMWindow): Promise<string | null | undefined> {
+    const overrides: Record<string, unknown> = {};
     KEYS.forEach(function (key: string) {
-        try {
-            (global as any)[key] = (window as any)[key];
-        }
-        catch {
-            // Ignore errors for keys that don't exist in the window object.
+        if (key in window) {
+            overrides[key] = (window as any)[key];
         }
     });
-    (global as any)['customElements'] = window.customElements;
-
-    (global as any).document = window.document;
-    (global as any).window = window;
+    overrides['customElements'] = window.customElements;
+    overrides['document'] = window.document;
+    overrides['window'] = window;
     (window as any).console = global.console;
 
-    const apply = (await import('microdata-tooling')).apply;
-    await renderContactPoints(document, apply)
-    renderHardware(document);
-    renderProjects(document);
+    await withTemporaryGlobals(global as Record<string, any>, overrides, async () => {
+        const apply = (await import('microdata-tooling')).apply;
+        await renderContactPoints(document, apply);
+        renderHardware(document);
+        renderProjects(document);
+    });
 
     document.querySelector("meta[name=datetime]")!.setAttribute("content", new Date().toISOString());
     return undefined;
@@ -81,38 +82,7 @@ function renderHardware(document: Document): void {
 }
 
 function renderProjects(document: Document): void {
-    const section = document.querySelector('wa-tab-panel[name="projects"] > section.projects')!;
-    const container = section.querySelector('div')!;
-    const template = container.querySelector('template')!;
-
-    for (const project of projects) {
-        const card = document.createElement('wa-card');
-
-        const heading = document.createElement('h2');
-        heading.textContent = (project.name as string) ?? '';
-        card.appendChild(heading);
-
-        if (project.description) {
-            const description = document.createElement('p');
-            description.textContent = project.description as string;
-            card.appendChild(description);
-        }
-
-        if (project.url) {
-            const link = document.createElement('a');
-            link.setAttribute('slot', 'footer');
-            link.href = project.url as string;
-            link.target = '_blank';
-            link.rel = 'noopener';
-            link.textContent = 'View project';
-            link.setAttribute('aria-label', `View project: ${project.name}`);
-            card.appendChild(link);
-        }
-
-        container.appendChild(card);
-    }
-
-    container.removeChild(template);
+    renderProjectsSection(document, 'wa-tab-panel[name="projects"] > section.projects', projects);
 }
 
 /**

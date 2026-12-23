@@ -77,6 +77,34 @@ export function buildCanonicalBlogUrl(siteOrigin: string, slug: string): string 
     return `${siteOrigin}/blog/${encodeURIComponent(safeSlug)}/`;
 }
 
+export interface SitemapPostEntry {
+    slug: string;
+    publishedAtIso8601?: string;
+}
+
+/**
+ * Generates a sitemap.xml document listing the site homepage and each validated static blog post URL.
+ */
+export function generateSitemapXml(siteOrigin: string, posts: SitemapPostEntry[]): string {
+    const origin = siteOrigin.replace(/\/+$/, '');
+    const entries: string[] = [
+        `  <url>\n    <loc>${escapeHtml(`${origin}/`)}</loc>\n  </url>`
+    ];
+
+    for (const post of posts) {
+        const loc = escapeHtml(buildCanonicalBlogUrl(origin, post.slug));
+        const iso = post.publishedAtIso8601?.trim();
+        const validIso = iso && !Number.isNaN(Date.parse(iso)) ? escapeHtml(iso) : '';
+        entries.push(
+            validIso
+                ? `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${validIso}</lastmod>\n  </url>`
+                : `  <url>\n    <loc>${loc}</loc>\n  </url>`
+        );
+    }
+
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
+}
+
 function isRetryableStatus(status: number | undefined): boolean {
     return status === 429 || (typeof status === 'number' && status >= 500);
 }
