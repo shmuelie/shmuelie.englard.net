@@ -12,8 +12,30 @@ import { unlazyImages } from '../drop-in-blog/unlazyImages.js'
 export class BlogElement extends LitElement {
     static override styles = css`
         section.blog-loading,
-        section.no-posts {
+        section.no-posts,
+        section.blog-error {
             padding: 16px 0;
+        }
+
+        section.blog-error .blog-error-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        section.blog-error button {
+            background: none;
+            border: 1px solid var(--wa-color-surface-border);
+            border-radius: var(--wa-border-radius-m);
+            color: var(--wa-color-text-link);
+            cursor: pointer;
+            padding: 6px 12px;
+            font: inherit;
+        }
+
+        section.blog-error button:hover {
+            color: var(--wa-color-brand-fill-loud);
+            border-color: var(--wa-color-brand-fill-loud);
         }
 
         section.blog-posts > div {
@@ -81,6 +103,7 @@ export class BlogElement extends LitElement {
 
         section.blog-posts wa-card h2 button:focus-visible,
         section.blog-post .back-button:focus-visible,
+        section.blog-error button:focus-visible,
         .blog-pagination button:focus-visible {
             outline: 2px solid var(--wa-color-focus);
             outline-offset: 2px;
@@ -199,9 +222,14 @@ export class BlogElement extends LitElement {
     private readonly boundHashUpdated = this.hashUpdated.bind(this);
     private blogApi: Blog | null = null;
     private loadGeneration: number = 0;
+    private readonly hashSyncedKeys = new Set<'currentPage' | 'currentPost'>();
+    private lastFailedSlug: string | null = null;
 
     @state()
     private loading: boolean = false;
+
+    @state()
+    private error: string | null = null;
 
     @state()
     private posts: PostSummary[] = [];
@@ -258,23 +286,41 @@ export class BlogElement extends LitElement {
     }
 
     override updated(changedProperties: Map<string, unknown>): void {
+        const syncedKeys = new Set(this.hashSyncedKeys);
+        this.hashSyncedKeys.clear();
+
+        let shouldLoad = false;
+
         if (changedProperties.has('blogId') || changedProperties.has('oauthKey')) {
-            this.configureBlogApi();
+            if (!this.blogApi && this.blogId && this.oauthKey) {
+                this.blogApi = new Blog(this.blogId, this.oauthKey);
+            }
+            if (this.updateHash) {
+                shouldLoad = true;
+            }
         }
         if (changedProperties.has('currentPage') && this.updateHash) {
-            this.updateHash({ [this.currentPageId]: this.currentPage?.toString() ?? "" });
-            this._load();
+            if (!syncedKeys.has('currentPage')) {
+                this.updateHash({ [this.currentPageId]: this.currentPage?.toString() ?? "" });
+            }
+            shouldLoad = true;
         }
         if (changedProperties.has('currentPost') && this.updateHash) {
-            this.updateHash({ [this.currentPostId]: this.currentPost?.toString() ?? "" });
-            if (this.post?.id !== this.currentPost) {
-                this._load();
+            if (!syncedKeys.has('currentPost')) {
+                this.updateHash({ [this.currentPostId]: this.currentPost?.toString() ?? "" });
+            }
+            if (this.currentPost == null || this.post?.id !== this.currentPost) {
+                shouldLoad = true;
             }
         }
         if (changedProperties.has('currentSlug') && this.currentSlug) {
             const slug = this.currentSlug;
             this.currentSlug = null;
             this._resolveSlug(slug);
+            return;
+        }
+        if (shouldLoad) {
+            this._load();
         }
     }
 
@@ -284,15 +330,28 @@ export class BlogElement extends LitElement {
         }
         const generation = ++this.loadGeneration;
         this.loading = true;
+        this.error = null;
+        this.lastFailedSlug = null;
+        this.post = null;
         try {
             const post = await this.blogApi.getPostBySlug(slug);
             if (generation !== this.loadGeneration) {
                 return;
             }
-            this.post = post ?? null;
-            this.currentPost = post?.id ?? null;
-        } catch { /* ignore */ }
-        finally {
+            if (post) {
+                this.post = post;
+                this.currentPost = post.id ?? null;
+            } else {
+                this.lastFailedSlug = slug;
+                this.error = 'Unable to find the requested blog post.';
+            }
+        } catch {
+            if (generation !== this.loadGeneration) {
+                return;
+            }
+            this.lastFailedSlug = slug;
+            this.error = 'Unable to load the requested blog post.';
+        } finally {
             if (generation === this.loadGeneration) {
                 this.loading = false;
                 this.dispatchEvent(new Event('change'));
@@ -300,26 +359,44 @@ export class BlogElement extends LitElement {
         }
     }
 
-    private configureBlogApi(): void {
-        if (!this.blogApi && this.blogId && this.oauthKey) {
-            this.blogApi = new Blog(this.blogId, this.oauthKey);
+    private hashUpdated(state: Record<string, any>): void {
+        // History callbacks only include the keys that changed. Updating the
+        // reactive properties lets Lit coalesce all route changes into a single
+        // updated() -> _load() pass without double-fetching.
+        if (this.currentPageId in state) {
+            const page = state[this.currentPageId];
+            const nextPage = page == null || page === "" ? null : Number(page);
+            if (nextPage !== this.currentPage) {
+                this.hashSyncedKeys.add('currentPage');
+                this.currentPage = nextPage;
+            }
         }
-        if (this.updateHash) {
+        if (this.currentPostId in state) {
+            const post = state[this.currentPostId];
+            const nextPost = post == null || post === "" ? null : Number(post);
+            if (nextPost !== this.currentPost) {
+                this.hashSyncedKeys.add('currentPost');
+                this.currentPost = nextPost;
+            }
+        }
+    }
+
+    private retryLoad(): void {
+        if (this.lastFailedSlug) {
+            this._resolveSlug(this.lastFailedSlug);
+        } else {
             this._load();
         }
     }
 
-    private hashUpdated(state: Record<string, any>): void {
-        // History callbacks only include the keys that changed.
-        if (this.currentPageId in state) {
-            const page = state[this.currentPageId];
-            this.currentPage = page == null || page === "" ? null : Number(page);
+    private returnToPostList(): void {
+        this.lastFailedSlug = null;
+        this.error = null;
+        if (this.currentPost !== null) {
+            this.currentPost = null;
+        } else {
+            this._load();
         }
-        if (this.currentPostId in state) {
-            const post = state[this.currentPostId];
-            this.currentPost = post == null || post === "" ? null : Number(post);
-        }
-        this._load();
     }
 
     private async _load(): Promise<void> {
@@ -328,7 +405,12 @@ export class BlogElement extends LitElement {
         }
         const generation = ++this.loadGeneration;
         this.loading = true;
+        this.error = null;
+        this.lastFailedSlug = null;
         this.posts = [];
+        if (this.currentPost == null || this.post?.id !== this.currentPost) {
+            this.post = null;
+        }
 
         try {
             if (this.currentPost) {
@@ -353,8 +435,15 @@ export class BlogElement extends LitElement {
                 this.totalPages = response.pagination?.last_page ?? 0;
                 this.posts = (response.posts ?? []).filter((p): p is PostSummary => p != null);
             }
-        } catch { /* ignore */ }
-        finally {
+        } catch {
+            if (generation !== this.loadGeneration) {
+                return;
+            }
+            this.post = null;
+            this.error = this.currentPost
+                ? 'Unable to load the requested blog post.'
+                : 'Unable to load blog posts.';
+        } finally {
             if (generation === this.loadGeneration) {
                 this.loading = false;
                 this.dispatchEvent(new Event('change'));
@@ -365,6 +454,19 @@ export class BlogElement extends LitElement {
     override render() {
         if (this.loading) {
             return html`<section class="blog-loading"><div><wa-spinner></wa-spinner></div></section>`;
+        }
+        if (this.error) {
+            return html`
+            <section class="blog-error" role="alert">
+                <h1>Unable to load blog</h1>
+                <p>${this.error}</p>
+                <div class="blog-error-actions">
+                    <button type="button" class="retry-button" @click=${() => this.retryLoad()}>Retry</button>
+                    ${this.currentPost !== null || this.lastFailedSlug !== null
+                        ? html`<button type="button" class="back-button" @click=${() => this.returnToPostList()}>Back to posts</button>`
+                        : nothing}
+                </div>
+            </section>`;
         }
         if (this.post) {
             return this.renderPost();

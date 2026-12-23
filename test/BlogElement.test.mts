@@ -422,4 +422,100 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         assert.equal(section(element), 'blog-post', 'the stale list load must not replace the open post');
         assert.equal(element.currentPost, 5);
     });
+
+    it('renders an error state with retry when loading posts fails instead of "No Posts"', async () => {
+        let shouldFail = true;
+        routes.posts = () => {
+            if (shouldFail) {
+                throw new Error('network down');
+            }
+            return {
+                success: true,
+                code: 200,
+                data: { posts: [{ id: 1, title: 'Recovered' }], pagination: { last_page: 1 } }
+            };
+        };
+
+        const element = await createConfiguredElement();
+
+        assert.equal(section(element), 'blog-error');
+        const retryButton = element.shadowRoot.querySelector<HTMLButtonElement>('.retry-button');
+        assert.ok(retryButton, 'expected a retry button on fetch error');
+
+        shouldFail = false;
+        const retried = nextChange(element);
+        retryButton.click();
+        await retried;
+        await element.updateComplete;
+
+        assert.equal(section(element), 'blog-posts');
+        assert.equal(element.shadowRoot.querySelector('.blog-posts h2')?.textContent, 'Recovered');
+    });
+
+    it('clears the previous post and shows an error when loading a different post fails', async () => {
+        routes.posts = () => ({
+            success: true,
+            code: 200,
+            data: { posts: [{ id: 1, title: 'First' }, { id: 2, title: 'Second' }], pagination: { last_page: 1 } }
+        });
+        routes.post = (url) => {
+            const id = Number(url.pathname.split('/').pop());
+            if (id === 2) {
+                return { success: false, code: 500, message: 'server error', data: null };
+            }
+            return { success: true, code: 200, data: { post: { id, title: `Post ${id}`, content: '<p>ok</p>' } } };
+        };
+
+        const element = await createConfiguredElement();
+
+        let settled = nextChange(element);
+        element.setAttribute('current-post', '1');
+        await settled;
+        await element.updateComplete;
+        assert.equal(section(element), 'blog-post');
+
+        settled = nextChange(element);
+        element.setAttribute('current-post', '2');
+        await settled;
+        await element.updateComplete;
+
+        assert.equal(section(element), 'blog-error');
+        assert.equal(element.shadowRoot.querySelector('.blog-post'), null, 'must not retain stale post');
+
+        settled = nextChange(element);
+        const backButton = element.shadowRoot.querySelector<HTMLButtonElement>('.back-button');
+        assert.ok(backButton, 'expected a back button on post error');
+        backButton.click();
+        await settled;
+        await element.updateComplete;
+
+        assert.equal(section(element), 'blog-posts');
+    });
+
+    it('fires a single fetch when hash navigation changes currentPage', async () => {
+        let postsCalls = 0;
+        routes.posts = (url) => {
+            postsCalls++;
+            const page = Number(url.searchParams.get('page'));
+            return {
+                success: true,
+                code: 200,
+                data: { posts: [{ id: page, title: `Page ${page}` }], pagination: { last_page: 3 } }
+            };
+        };
+
+        const element = await createConfiguredElement('theblog');
+        assert.equal(postsCalls, 1);
+
+        postsCalls = 0;
+        const reloaded = nextChange(element);
+        window.location.hash = '#/theblogPage/2';
+        await reloaded;
+        await element.updateComplete;
+        await delay(10);
+
+        assert.equal(postsCalls, 1, 'hash-driven page change should trigger exactly one fetch');
+        assert.equal(element.currentPage, 2);
+        assert.equal(element.shadowRoot.querySelector('.blog-posts h2')?.textContent, 'Page 3');
+    });
 });
