@@ -39,14 +39,24 @@ export function applyTheme(root: HTMLElement, theme: ColorTheme): void {
     root.style.colorScheme = theme;
 }
 
+function getDefaultStorage(): Pick<Storage, "getItem" | "setItem"> | null {
+    try {
+        return window.localStorage;
+    } catch {
+        return null;
+    }
+}
+
 export function initThemeToggle(
     button: HTMLButtonElement | null,
     root: HTMLElement = document.documentElement,
-    storage: Pick<Storage, "getItem" | "setItem"> | null = window.localStorage
+    storage?: Pick<Storage, "getItem" | "setItem"> | null
 ): void {
     if (!button) {
         return;
     }
+
+    const resolvedStorage = storage === undefined ? getDefaultStorage() : storage;
 
     const syncButton = () => {
         const isDark = root.classList.contains("wa-dark");
@@ -62,7 +72,7 @@ export function initThemeToggle(
         const nextTheme: ColorTheme = root.classList.contains("wa-dark") ? "light" : "dark";
         applyTheme(root, nextTheme);
         try {
-            storage?.setItem("theme", nextTheme);
+            resolvedStorage?.setItem("theme", nextTheme);
         } catch {
             // Ignore storage errors (e.g. private browsing restrictions).
         }

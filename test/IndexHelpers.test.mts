@@ -84,3 +84,29 @@ test('initThemeToggle flips theme classes, updates button aria state, and persis
     assert.equal(stored.get('theme'), 'light');
     assert.equal(button.getAttribute('aria-pressed'), 'false');
 });
+
+test('initThemeToggle does not throw when window.localStorage getter is blocked', () => {
+    const root = document.documentElement;
+    applyTheme(root, 'light');
+
+    const originalDescriptor = Object.getOwnPropertyDescriptor(window, 'localStorage');
+    Object.defineProperty(window, 'localStorage', {
+        configurable: true,
+        get() {
+            throw new DOMException('Access is denied', 'SecurityError');
+        }
+    });
+
+    try {
+        const button = document.createElement('button');
+        initThemeToggle(button, root);
+
+        button.click();
+        assert.equal(root.classList.contains('wa-dark'), true);
+        assert.equal(button.getAttribute('aria-pressed'), 'true');
+    } finally {
+        if (originalDescriptor) {
+            Object.defineProperty(window, 'localStorage', originalDescriptor);
+        }
+    }
+});
