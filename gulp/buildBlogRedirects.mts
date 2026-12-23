@@ -4,6 +4,13 @@ import { createHash } from 'node:crypto';
 import { JSDOM } from 'jsdom';
 import DOMPurify from 'dompurify';
 import { unlazyImages } from '../src/drop-in-blog/unlazyImages.ts';
+import {
+    buildCanonicalBlogUrl,
+    escapeHtml,
+    fetchPostContentWithRetry,
+    resolveBlogArticleDir,
+    validateBlogSlug
+} from './blogRedirectsHelpers.mts';
 
 const BLOG_ID = 'f56590c5-56ae-4aab-8d55-df9c76db569c';
 const OAUTH_KEY = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5YWQxODQzOC1lMzAyLTRiMmYtYmNjZC03ZjNhZmM0MTU1ZDAiLCJqdGkiOiI4MzYzMDYwYWUzNzZiYjdiZjgxNzc0YWUwNDdhMWQ4MmY0OTFhZTFlZDBjZDUwNjgzMDJiOGExMjc2NTBlNGE0ZDkwYzhlODc2YTU5ZDM2ZSIsImlhdCI6MTcxNDM5NTI1MS43NjA0MTYsIm5iZiI6MTcxNDM5NTI1MS43NjA0MjEsImV4cCI6MjUwMzMxMzY1MS42ODAzNzUsInN1YiI6IjcwNDU3MDU5NTM3NiIsInNjb3BlcyI6W119.WHUVAeNQdjOMmktUq04JBwNtz4oU75Erxl0GIoz63XyKXZxZU1rb9UOaom6jdPOuGik3lc6nirLpHzI6pHVVeoilJRuzCo3AVL845XgAlhWp8Vr_dPMpXUOf3xdkvI3J6TxIskZowe8thQRirlH3Ror0V8FL9AtqHlQTS-GFME7CcWVi7kAfiLTEw8Pd9iYOaDEKtQFqYhgoTgN6PoX3u0xKiJqxK6iF4WtOFu5R3BH9c9IUuWMiIGpA5A53vGYUgjftkn6ccRlN7frFtU_11mUcsUvyVgQSzozNKzVxa0ODJzfRhqtGMQhuMPq2G6C_rtfzLjaP00prMBzaT56nQDadfUuCHvcbdX-Kpp-vSOoYf6XNyfBFAAW7fsZiBv7r09pYhLsZ4ZWeIyAk91W9nwyBXJY-_8NBd5YmD-UfEfXrxcxQyNjHWJK2zdvzDGQ0vVBrgctY43f4MHXqXqhRobeMmuQRESdJQL3qdsr-dPc_rU_oZEHPH5TEc0_bF5opmJtkmGspMABV9sY3Tp38aocVx6Cas0ecOKtByY2CFiszJdmH2AU3nl9bjyOkRc0I1gClxD7TFtcJq2_D0hB1IH1qldRRy6pAJXpeXrOq2ZK-lbixxAqPq07spYNgd3TKO-MgC0BPWg9inOp5rqXfH7kznadQG_mIrE8yhbWrFmw';
@@ -130,6 +137,9 @@ async function fetchAllPosts(): Promise<PostInfo[]> {
                 authorization: `Bearer ${OAUTH_KEY}`
             }
         });
+        if (!response.ok) {
+            throw new Error(`DropInBlog API HTTP ${response.status} while listing posts (page ${page})`);
+        }
         const json: any = await response.json();
         if (!json.success) {
             throw new Error(`DropInBlog API error: ${json.message}`);
@@ -150,11 +160,12 @@ async function fetchAllPosts(): Promise<PostInfo[]> {
  * interactive single-page view via /?p=<slug>.
  */
 function generateArticlePage(post: PostInfo): string {
+    const safeSlug = validateBlogSlug(post.slug);
     const title = escapeHtml(post.title ?? 'Blog Post');
     const description = escapeHtml(post.seoDescription ?? '');
     const image = post.featuredImage ?? '';
-    const canonical = `${SITE_ORIGIN}/blog/${post.slug}/`;
-    const appPath = `/?p=${encodeURIComponent(post.slug ?? '')}`;
+    const canonical = escapeHtml(buildCanonicalBlogUrl(SITE_ORIGIN, safeSlug));
+    const appPath = `/?p=${encodeURIComponent(safeSlug)}`;
     const appUrl = `${SITE_ORIGIN}${appPath}`;
     const iso = post.publishedAtIso8601 ?? '';
     const dateHuman = post.publishedAt ?? (iso ? new Date(iso).toLocaleDateString() : '');
@@ -211,45 +222,26 @@ function generateArticlePage(post: PostInfo): string {
 </html>`;
 }
 
-function escapeHtml(str: string): string {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 /**
- * Fetches a single post's full data (including rendered content) from the DropInBlog API.
- * Returns an empty object on any failure so page generation can degrade gracefully to the
- * post summary rather than failing the whole build.
+ * Fetches a single post's full data (including rendered content) from the DropInBlog API,
+ * retrying transient errors and failing the build rather than silently publishing a stub.
  */
-async function fetchPostContent(id: number): Promise<Partial<PostInfo>> {
-    try {
-        const url = new URL(`https://api.dropinblog.com/v2/blog/${BLOG_ID}/posts/${id}`);
-        const response = await fetch(url, {
-            method: 'GET',
-            headers: {
-                accept: 'application/json',
-                authorization: `Bearer ${OAUTH_KEY}`
-            }
-        });
-        const json: any = await response.json();
-        if (!json?.success) {
-            return {};
-        }
-        const post: any = json.data?.post ?? {};
-        return {
-            content: post.content,
-            schema_article: post.schema_article,
-            publishedAt: post.publishedAt,
-            publishedAtIso8601: post.publishedAtIso8601
-        };
-    } catch {
-        return {};
-    }
+async function fetchPostContent(id: number, slug: string): Promise<Partial<PostInfo>> {
+    const url = new URL(`https://api.dropinblog.com/v2/blog/${BLOG_ID}/posts/${id}`);
+    return fetchPostContentWithRetry(
+        url,
+        {
+            accept: 'application/json',
+            authorization: `Bearer ${OAUTH_KEY}`
+        },
+        { postLabel: `${id} (${slug})` }
+    );
 }
 
 /**
  * Generates the /blog/ index page. DropInBlog's RSS feed links to /blog/?p=<slug>; this
- * page reads that slug and forwards to the matching static article at /blog/<slug>/.
- * With no slug it falls back to the blog tab of the single-page app.
+ * page reads that slug and redirects to the interactive single-page view at /?p=<slug>.
+ * With no slug (or without JavaScript) it falls back to the blog tab at /#/rootTabs/blog.
  */
 function generateBlogIndexPage(): string {
     const redirectScript = `
@@ -305,12 +297,13 @@ export async function buildBlogRedirects(): Promise<void> {
         if (!post.slug || !post.id) {
             return;
         }
+        const safeSlug = validateBlogSlug(post.slug);
         // Fixture posts already carry their full content; only the live API path
         // needs a second request to fetch the rendered article body.
-        const full = fixturePath ? post : await fetchPostContent(post.id);
-        const dir = path.join(blogDir, post.slug);
+        const full = fixturePath ? post : await fetchPostContent(post.id, safeSlug);
+        const dir = resolveBlogArticleDir(blogDir, safeSlug);
         await mkdir(dir, { recursive: true });
-        const html = generateArticlePage({ ...post, ...full });
+        const html = generateArticlePage({ ...post, ...full, slug: safeSlug });
         await writeFile(path.join(dir, 'index.htm'), html, 'utf-8');
     }));
 
