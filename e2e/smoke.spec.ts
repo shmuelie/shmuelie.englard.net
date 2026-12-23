@@ -22,3 +22,28 @@ test('home page loads lit + Web Awesome with no console errors', async ({ page }
 
     expect(errors()).toEqual([]);
 });
+
+test('home page ships a hash-based CSP without unsafe-inline scripts', async ({ request }) => {
+    const response = await request.get('/');
+    expect(response.ok()).toBeTruthy();
+
+    const html = await response.text();
+    const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
+    expect(csp, 'expected homepage CSP meta tag').not.toBeNull();
+    const policy = csp![1];
+    expect(policy).toContain("object-src 'none'");
+    expect(policy).toMatch(/script-src [^;]*'sha256-/);
+    expect(policy).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+});
+
+test('core navigation and theme controls still initialize when shieldsio-elements CDN fails', async ({ page }) => {
+    await installMocks(page);
+    await page.route('https://unpkg.com/shieldsio-elements@**', (route) => route.abort('failed'));
+
+    await page.goto('/');
+    await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
+
+    await page.locator('wa-tab[panel="projects"]').click();
+    await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
+    await page.waitForFunction(() => location.hash === '#/rootTabs/projects');
+});

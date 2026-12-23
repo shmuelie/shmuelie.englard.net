@@ -1,5 +1,5 @@
+import { createHash } from 'node:crypto'
 import gulp from 'gulp'
-import sourcemaps from 'gulp-sourcemaps'
 import KEYS from 'jsdom-global/keys.js'
 import { gulpDom } from './gulpDom.mts'
 import { renderHardwareSection } from './renderHardware.mts'
@@ -12,6 +12,43 @@ import type { DOMWindow } from 'jsdom'
 import type { apply as ApplyFunction, ApplyOptions } from 'microdata-tooling'
 import type { ContactPoint } from '../data/schema'
 import type { SimpleIconBadge, ShieldIOStaticBadge } from 'shieldsio-elements'
+
+function scriptHash(scriptText: string): string {
+    return `'sha256-${createHash('sha256').update(scriptText, 'utf8').digest('base64')}'`;
+}
+
+function injectHomepageCsp(document: Document): void {
+    const inlineScriptHashes = Array.from(document.querySelectorAll('script:not([src])'))
+        .map((el) => el.textContent ?? '')
+        .filter((text) => text.length > 0)
+        .map(scriptHash);
+
+    const scriptSrc = ["'self'", 'https://unpkg.com', ...inlineScriptHashes].join(' ');
+    const policy = [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "connect-src 'self' https://api.dropinblog.com https://unpkg.com",
+        "img-src 'self' https: data:",
+        "style-src 'self' 'unsafe-inline' https://unpkg.com",
+        "font-src 'self' https://unpkg.com data:",
+        `script-src ${scriptSrc}`
+    ].join('; ');
+
+    const head = document.head;
+    const existing = head.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    const meta = existing ?? document.createElement('meta');
+    meta.setAttribute('http-equiv', 'Content-Security-Policy');
+    meta.setAttribute('content', policy);
+    if (!existing) {
+        const charset = head.querySelector('meta[charset]');
+        if (charset?.nextSibling) {
+            head.insertBefore(meta, charset.nextSibling);
+        } else {
+            head.prepend(meta);
+        }
+    }
+}
 
 /**
  * Changes input HTML DOM.
@@ -36,6 +73,7 @@ async function renderHtml(document: Document, window: DOMWindow): Promise<string
     });
 
     document.querySelector("meta[name=datetime]")!.setAttribute("content", new Date().toISOString());
+    injectHomepageCsp(document);
     return undefined;
 }
 
@@ -90,8 +128,6 @@ function renderProjects(document: Document): void {
  */
 export function buildHtml(): NodeJS.ReadWriteStream {
     return gulp.src("src/*.htm").
-        pipe(sourcemaps.init()).
         pipe(gulpDom(renderHtml)).
-        pipe(sourcemaps.write(".")).
         pipe(gulp.dest("dist"));
 }
