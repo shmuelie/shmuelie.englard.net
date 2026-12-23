@@ -16,6 +16,8 @@
         "src/index-helpers.ts",
         "gulp/blogRedirectsHelpers.mts",
         "gulp/renderHardware.mts",
+        "gulp/renderProjects.mts",
+        "gulp/windowGlobals.mts",
         "unpkg.mts",
         "test/**/*.mts",
         "test/**/*.d.ts"

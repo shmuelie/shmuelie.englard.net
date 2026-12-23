@@ -47,7 +47,10 @@ export function renderHardwareSection(document: Document, sectionSelector: strin
 
     for (const system of data) {
         const card = document.createElement('wa-card');
+        card.setAttribute('itemscope', '');
+        card.setAttribute('itemtype', 'https://schema.org/Product');
         const heading = document.createElement('h2');
+        heading.setAttribute('itemprop', 'name');
         heading.textContent = system.name;
         card.appendChild(heading);
 
@@ -59,11 +62,16 @@ export function renderHardwareSection(document: Document, sectionSelector: strin
         const tbody = document.createElement('tbody');
         for (const item of system.items) {
             const row = document.createElement('tr');
+            row.setAttribute('itemprop', 'additionalProperty');
+            row.setAttribute('itemscope', '');
+            row.setAttribute('itemtype', 'https://schema.org/PropertyValue');
             const typeCell = document.createElement('td');
+            typeCell.setAttribute('itemprop', 'name');
             typeCell.textContent = item.type;
             row.appendChild(typeCell);
 
             const nameCell = document.createElement('td');
+            nameCell.setAttribute('itemprop', 'value');
             const entries = getHardwareEntries(item);
             if (entries.length === 1) {
                 nameCell.appendChild(renderHardwareEntry(document, entries[0]));

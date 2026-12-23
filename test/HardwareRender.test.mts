@@ -31,8 +31,13 @@ test('renders single-entry items with and without links directly in the cell', (
     renderHardwareSection(document, 'section.desktops', systems);
 
     assert.equal(document.querySelector('section.desktops template'), null);
+    const card = document.querySelector('section.desktops wa-card');
+    assert.equal(card?.getAttribute('itemtype'), 'https://schema.org/Product');
+    assert.equal(card?.querySelector('h2')?.getAttribute('itemprop'), 'name');
+
     const rows = document.querySelectorAll('section.desktops tbody tr');
     assert.equal(rows.length, 2);
+    assert.equal(rows[0].getAttribute('itemtype'), 'https://schema.org/PropertyValue');
 
     const cpuCell = rows[0].children[1];
     assert.equal(cpuCell.querySelector('ul'), null);

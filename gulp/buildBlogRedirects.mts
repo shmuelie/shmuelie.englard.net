@@ -8,8 +8,10 @@ import {
     buildCanonicalBlogUrl,
     escapeHtml,
     fetchPostContentWithRetry,
+    generateSitemapXml,
     resolveBlogArticleDir,
-    validateBlogSlug
+    validateBlogSlug,
+    type SitemapPostEntry
 } from './blogRedirectsHelpers.mts';
 
 const BLOG_ID = 'f56590c5-56ae-4aab-8d55-df9c76db569c';
@@ -186,6 +188,8 @@ function generateArticlePage(post: PostInfo): string {
     ${cspMeta(inlineScripts)}
     <script>${redirectScript}</script>
     <link rel="canonical" href="${canonical}" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>${title} - Shmueli Yosef Englard</title>
     <meta name="description" content="${description}" />
     <meta property="og:title" content="${title}" />
@@ -256,6 +260,8 @@ function generateBlogIndexPage(): string {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     ${cspMeta([redirectScript])}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>Blog - Shmueli Yosef Englard</title>
     <script>${redirectScript}</script>
     <meta http-equiv="refresh" content="0; url=/#/rootTabs/blog" />
@@ -293,6 +299,8 @@ export async function buildBlogRedirects(): Promise<void> {
     await mkdir(blogDir, { recursive: true });
     await writeFile(path.join(blogDir, 'index.htm'), generateBlogIndexPage(), 'utf-8');
 
+    const sitemapPosts: SitemapPostEntry[] = [];
+
     await Promise.all(posts.map(async (post) => {
         if (!post.slug || !post.id) {
             return;
@@ -301,11 +309,20 @@ export async function buildBlogRedirects(): Promise<void> {
         // Fixture posts already carry their full content; only the live API path
         // needs a second request to fetch the rendered article body.
         const full = fixturePath ? post : await fetchPostContent(post.id, safeSlug);
+        const merged = { ...post, ...full, slug: safeSlug };
         const dir = resolveBlogArticleDir(blogDir, safeSlug);
         await mkdir(dir, { recursive: true });
-        const html = generateArticlePage({ ...post, ...full, slug: safeSlug });
+        const html = generateArticlePage(merged);
         await writeFile(path.join(dir, 'index.htm'), html, 'utf-8');
+        sitemapPosts.push({ slug: safeSlug, publishedAtIso8601: merged.publishedAtIso8601 });
     }));
+
+    sitemapPosts.sort((a, b) => a.slug.localeCompare(b.slug));
+    await writeFile(
+        path.join(DIST_DIR, 'sitemap.xml'),
+        generateSitemapXml(SITE_ORIGIN, sitemapPosts),
+        'utf-8'
+    );
 
     console.log(`Generated ${posts.length} static blog pages in ${DIST_DIR}/blog/`);
 }

@@ -46,6 +46,8 @@
             });
         })();
     </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/styles/webawesome.css" />
     <link rel="stylesheet" href="https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/styles/themes/default.css" />
     <link rel="stylesheet" href="index.css" />
@@ -106,15 +108,7 @@
             </wa-tab-panel>
             <wa-tab-panel name="projects">
                 <section class="projects">
-                    <div>
-                        <template data-type="SoftwareSourceCode">
-                            <wa-card>
-                                <h2 data-field="name"></h2>
-                                <p data-field="description"></p>
-                                <a data-field="url" target="_blank" rel="noopener">View project</a>
-                            </wa-card>
-                        </template>
-                    </div>
+                    <div></div>
                 </section>
             </wa-tab-panel>
             <wa-tab-panel name="blog">
@@ -126,57 +120,11 @@
             <wa-tab-panel name="hardware">
                 <section class="desktops">
                     <h1>Desktops &amp; Laptops</h1>
-                    <div>
-                        <template data-type="Desktop">
-                            <wa-card>
-                                <h2 data-field="name"></h2>
-                                <table>
-                                    <thead><tr><th>Type</th><th>Item</th></tr></thead>
-                                    <tbody data-field="items">
-                                        <template data-type="DesktopItem">
-                                            <tr>
-                                                <td data-field="type"></td>
-                                                <td>
-                                                    <ul data-field="entries">
-                                                        <template data-type="HardwareEntry">
-                                                            <li><a data-field="url" target="_blank" rel="noopener"><span data-field="name"></span></a></li>
-                                                        </template>
-                                                    </ul>
-                                                </td>
-                                            </tr>
-                                        </template>
-                                    </tbody>
-                                </table>
-                            </wa-card>
-                        </template>
-                    </div>
+                    <div></div>
                 </section>
                 <section class="servers">
                     <h1>Servers</h1>
-                    <div>
-                        <template data-type="Server">
-                            <wa-card>
-                                <h2 data-field="name"></h2>
-                                <table>
-                                    <thead><tr><th>Type</th><th>Item</th></tr></thead>
-                                    <tbody data-field="items">
-                                        <template data-type="ServerItem">
-                                            <tr>
-                                                <td data-field="type"></td>
-                                                <td>
-                                                    <ul data-field="entries">
-                                                        <template data-type="HardwareEntry">
-                                                            <li><a data-field="url" target="_blank" rel="noopener"><span data-field="name"></span></a></li>
-                                                        </template>
-                                                    </ul>
-                                                </td>
-                                            </tr>
-                                        </template>
-                                    </tbody>
-                                </table>
-                            </wa-card>
-                        </template>
-                    </div>
+                    <div></div>
                 </section>
             </wa-tab-panel>
         </wa-tab-group>

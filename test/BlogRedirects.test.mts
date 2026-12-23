@@ -5,6 +5,7 @@ import {
     buildCanonicalBlogUrl,
     escapeHtml,
     fetchPostContentWithRetry,
+    generateSitemapXml,
     resolveBlogArticleDir,
     validateBlogSlug
 } from '../gulp/blogRedirectsHelpers.mjs';
@@ -94,4 +95,17 @@ test('fetchPostContentWithRetry fails loudly on non-retryable errors or empty co
         ),
         /empty content.*7 \(blank\)/
     );
+});
+
+test('generateSitemapXml includes homepage and encoded blog URLs with valid lastmod', () => {
+    const xml = generateSitemapXml('https://shmuelie.englard.net', [
+        { slug: 'hello-world', publishedAtIso8601: '2026-08-01T00:00:00Z' },
+        { slug: 'café-post', publishedAtIso8601: 'not-a-date' }
+    ]);
+
+    assert.ok(xml.includes('<loc>https://shmuelie.englard.net/</loc>'));
+    assert.ok(xml.includes('<loc>https://shmuelie.englard.net/blog/hello-world/</loc>'));
+    assert.ok(xml.includes('<lastmod>2026-08-01T00:00:00Z</lastmod>'));
+    assert.ok(xml.includes('<loc>https://shmuelie.englard.net/blog/caf%C3%A9-post/</loc>'));
+    assert.equal(xml.includes('not-a-date'), false);
 });
