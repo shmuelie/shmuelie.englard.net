@@ -15,9 +15,33 @@ export const projects = [
     },
     {
         "@type": "SoftwareSourceCode",
-        name: "Shmuelie.WinRTServer",
-        description: "Out-of-Process WinRT/COM Server.",
-        url: "https://github.com/shmuelie/Shmuelie.WinRTServer"
+        name: "modern-meeter",
+        description: "A modern Fluent Design UI for VoiceMeeter (Basic/Banana/Potato) — full mixer with live level meters, VBAN, MIDI, and a PowerToys Command Palette extension. Self-contained WinUI 3 app on the Microsoft Store.",
+        url: "https://shmuelie.github.io/modern-meeter/"
+    },
+    {
+        "@type": "SoftwareSourceCode",
+        name: "dev-tunnel-ui",
+        description: "Native WinUI 3 dashboard and system tray companion for Microsoft Dev Tunnels, with an integrated OpenSSH ProxyCommand helper and DSC v3 resource host.",
+        url: "https://shmuelie.github.io/dev-tunnel-ui/"
+    },
+    {
+        "@type": "SoftwareSourceCode",
+        name: "winget-local-redirector",
+        description: "Native AOT localhost WinGet REST source hosted in a Windows system-tray app, serving Azure Pipelines build artifacts, Azure Artifacts feeds, and GitHub Releases using local credentials, with DSC v3 support.",
+        url: "https://shmuelie.github.io/winget-local-redirector/"
+    },
+    {
+        "@type": "SoftwareSourceCode",
+        name: "shmuelie-skills",
+        description: "Public portable agent skills grouped into 14 focused plugins for GitHub Copilot, VS Code, Claude, and OpenAI Codex — covering .NET/WinUI 3, MSIX/Store, PowerShell/DSC, CI/GitHub, TypeScript, embedded C++, and homelab workflows.",
+        url: "https://shmuelie.github.io/shmuelie-skills/"
+    },
+    {
+        "@type": "SoftwareSourceCode",
+        name: "powershell-modules",
+        description: "Independently versioned PowerShell modules for Git, GitHub Copilot CLI, Node.js, .NET, Visual Studio, Dev Tunnels, DSC v3, and general developer tooling.",
+        url: "https://shmuelie.github.io/powershell-modules/"
     },
     {
         "@type": "SoftwareSourceCode",
@@ -27,33 +51,39 @@ export const projects = [
     },
     {
         "@type": "SoftwareSourceCode",
-        name: "shmuelie-skills",
-        description: "Copilot CLI skills marketplace — focused plugins for WinUI 3/.NET interop/Roslyn, embedded C++, TypeScript CLIs, PowerShell & shell/WSL, Copilot session workflows, RFC-style authoring, and homelab infrastructure.",
-        url: "https://shmuelie.github.io/shmuelie-skills/"
+        name: "Shmuelie.Dsc",
+        description: "Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Microsoft Desired State Configuration (DSC) v3.",
+        url: "https://shmuelie.github.io/Shmuelie.Dsc/"
     },
     {
         "@type": "SoftwareSourceCode",
-        name: "modern-meeter",
-        description: "A modern Fluent Design UI for VoiceMeeter (Basic/Banana/Potato) — full mixer with live level meters, VBAN, MIDI, and a PowerToys Command Palette extension. Self-contained WinUI 3 app on the Microsoft Store.",
-        url: "https://shmuelie.github.io/modern-meeter"
+        name: "Shmuelie.MSBuild",
+        description: "Reusable MSBuild tasks and SDKs for archive compression/extraction, NuGet publishing, and multi-app MSIX packaging.",
+        url: "https://shmuelie.github.io/Shmuelie.MSBuild/"
     },
     {
         "@type": "SoftwareSourceCode",
-        name: "powershell-modules",
-        description: "Public PowerShell modules for Git, Copilot CLI, Node.js, and developer utilities.",
-        url: "https://shmuelie.github.io/powershell-modules/"
+        name: "Shmuelie.Zio",
+        description: "Trim-safe, NativeAOT-compatible .NET 10 extensions, custom IFileSystem implementations, and FileSystemGlobbing integration for Zio.",
+        url: "https://shmuelie.github.io/Shmuelie.Zio/"
+    },
+    {
+        "@type": "SoftwareSourceCode",
+        name: "Shmuelie.WinRTServer",
+        description: "Out-of-Process WinRT/COM Server.",
+        url: "https://github.com/shmuelie/Shmuelie.WinRTServer"
+    },
+    {
+        "@type": "SoftwareSourceCode",
+        name: "mfi-custom-code",
+        description: "Custom C++ firmware apps for Ubiquiti's mFi power devices — Home Assistant MQTT auto-discovery client, REST API server, and CLI tool.",
+        url: "https://github.com/shmuelie/mfi-custom-code"
     },
     {
         "@type": "SoftwareSourceCode",
         name: "user-scripts",
         description: "User Scripts for Tampermonkey.",
         url: "https://github.com/shmuelie/user-scripts"
-    },
-    {
-        "@type": "SoftwareSourceCode",
-        name: "mfi-custom-code",
-        description: "Providing custom code to run on Ubiquiti's mFi Devices.",
-        url: "https://github.com/shmuelie/mfi-custom-code"
     },
     {
         "@type": "SoftwareSourceCode",
