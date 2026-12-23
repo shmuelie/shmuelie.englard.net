@@ -18,7 +18,7 @@ The website uses [gulp](https://gulpjs.com/) for building. [TypeScript](https://
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v23+)
+- [Node.js](https://nodejs.org/) (v24 LTS)
 - [pnpm](https://pnpm.io/)
 
 ### Commands
