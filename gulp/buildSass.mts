@@ -16,16 +16,26 @@ const tildeImporter: dartSass.FileImporter = {
     }
 };
 
+function includeSourcemaps(): boolean {
+    const flag = process.env['SOURCEMAPS'];
+    return flag === '1' || flag === 'true';
+}
+
 /**
  * Compiles SASS, minifies it, and the copies it to the output folder.
  */
 export function buildSass(): NodeJS.ReadWriteStream {
-    return gulp.src("src/*.scss").
-        pipe(sourcemaps.init()).
-        pipe(sass({
-            style: 'compressed',
-            importers: [tildeImporter]
-        })).
-        pipe(sourcemaps.write(".")).
-        pipe(gulp.dest("dist"));
+    const emitMaps = includeSourcemaps();
+    let stream: NodeJS.ReadWriteStream = gulp.src("src/*.scss");
+    if (emitMaps) {
+        stream = stream.pipe(sourcemaps.init());
+    }
+    stream = stream.pipe(sass({
+        style: 'compressed',
+        importers: [tildeImporter]
+    }));
+    if (emitMaps) {
+        stream = stream.pipe(sourcemaps.write("."));
+    }
+    return stream.pipe(gulp.dest("dist"));
 }

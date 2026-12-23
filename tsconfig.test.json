@@ -15,6 +15,7 @@
         "src/drop-in-blog/**/*.ts",
         "src/index-helpers.ts",
         "gulp/blogRedirectsHelpers.mts",
+        "gulp/generateNodeModulePathMappings.mts",
         "gulp/renderHardware.mts",
         "gulp/renderProjects.mts",
         "gulp/windowGlobals.mts",
