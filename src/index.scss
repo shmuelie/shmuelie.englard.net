@@ -15,6 +15,29 @@
     --site-focus-color: var(--wa-color-focus);
 }
 
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 8px 14px;
+    background-color: var(--wa-color-surface-default);
+    color: var(--wa-color-text-link);
+    border: 2px solid var(--wa-color-text-link);
+    border-radius: var(--wa-border-radius-m);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
+    outline-offset: 2px;
+}
+
 .card {
     border: 1px solid var(--wa-color-surface-border);
     border-radius: var(--wa-border-radius-m);
@@ -77,10 +100,33 @@ div[itemtype="https://schema.org/ContactPoint"] {
     line-height: 0;
 }
 
+simpleicon-badge:not(:defined),
+shieldio-badge:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--wa-color-surface-border);
+    border-radius: var(--wa-border-radius-s);
+    background-color: var(--wa-color-surface-default);
+    color: var(--wa-color-text-link);
+    font-size: var(--wa-font-size-s);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
 .site-app main {
     margin: 10px;
     flex: 1;
     height: 0%;
+}
+
+.site-app main:focus {
+    outline: none;
+}
+
+.site-app main:focus-visible {
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
+    outline-offset: 2px;
 }
 
 wa-tab-group {
@@ -95,6 +141,12 @@ wa-tab-group::part(base) {
 wa-tab-group::part(body) {
     min-height: 0;
     overflow-y: auto;
+}
+
+wa-tab-group::part(body):focus-visible {
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
+    outline-offset: -2px;
+    border-radius: var(--wa-border-radius-s);
 }
 
 wa-tab-panel::part(base) {

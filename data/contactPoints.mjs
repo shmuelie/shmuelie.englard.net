@@ -64,7 +64,7 @@ export const contactPoints = [
     {
         "@type": "ContactPoint",
         contactType: "Twitch",
-        url: "https://twitch.com/shmuelie",
+        url: "https://www.twitch.tv/shmuelie",
         identifier: "shmuelie"
     },
     {
@@ -88,7 +88,7 @@ export const contactPoints = [
     {
         "@type": "ContactPoint",
         contactType: "YouTube",
-        url: "http://www.youtube.com/channel/UCeWZRExZngloGBB9ZPXAkJg",
+        url: "https://www.youtube.com/channel/UCeWZRExZngloGBB9ZPXAkJg",
         identifier: "UCeWZRExZngloGBB9ZPXAkJg"
     },
     {
@@ -106,7 +106,7 @@ export const contactPoints = [
     {
         "@type": "ContactPoint",
         contactType: "Disqus",
-        url: "http://disqus.com/by/shmuelie",
+        url: "https://disqus.com/by/shmuelie",
         identifier: "shmuelie"
     },
     {
@@ -118,14 +118,14 @@ export const contactPoints = [
     {
         "@type": "ContactPoint",
         contactType: "Microsoft",
-        url: "https://docs.microsoft.com/en-us/users/shmuelie/",
+        url: "https://learn.microsoft.com/en-us/users/shmuelie/",
         identifier: "shmuelie"
 
     },
     {
         "@type": "ContactPoint",
         contactType: "XDA-Developers",
-        url: "https://forum.xda-developers.com/m/shmuelie.9862379/",
+        url: "https://xdaforums.com/m/shmuelie.9862379/",
         identifier: "shmuelie"
     },
     {
@@ -149,7 +149,7 @@ export const contactPoints = [
     {
         "@type": "ContactPoint",
         contactType: "Discord",
-        url: "https://discordapp.com/users/288693161390505986",
+        url: "https://discord.com/users/288693161390505986",
         identifier: "shmuelie#3989"
     },
     {

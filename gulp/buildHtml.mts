@@ -94,12 +94,14 @@ async function renderContactPoints(document: Document, apply: typeof ApplyFuncti
                         widget.message = contact.contactType;
                     }
                     widget.badgeStyle = "for-the-badge";
+                    (widget as unknown as HTMLElement).textContent = contact.contactType;
                     const link = document.createElement("a");
                     link.target = "_blank";
                     link.style.textDecoration = "none";
-                    link.href = contact.url || ""
+                    link.href = contact.url || "";
                     link.rel = "me noopener";
-                    link.title = contact.contactType || "";
+                    link.title = contact.contactType;
+                    link.setAttribute("aria-label", contact.contactType);
                     link.appendChild(widget as unknown as Node);
                     element.appendChild(link);
                 }
