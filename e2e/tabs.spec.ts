@@ -50,8 +50,8 @@ test('the Hardware tab renders multi-entry categories as stacked lists with inde
 });
 
 // The Projects tab is rendered statically at build time from data/projects.mjs,
-// so it should navigate like the other tabs and show at least one project card.
-test('the Projects tab navigates and renders project cards', async ({ page }) => {
+// grouped into labeled sections with descriptions and project cards.
+test('the Projects tab navigates and renders grouped project sections', async ({ page }) => {
     await installMocks(page);
     await page.goto('/');
     await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
@@ -60,9 +60,18 @@ test('the Projects tab navigates and renders project cards', async ({ page }) =>
     await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
     await page.waitForFunction(() => location.hash === '#/rootTabs/projects');
 
+    const sections = page.locator('wa-tab-panel[name="projects"] > section.projects-section');
+    await expect(sections).toHaveCount(5);
+
+    const firstSection = sections.first();
+    const firstHeading = firstSection.locator('h2');
+    await expect(firstHeading).toHaveText('Windows Apps & Tools');
+    await expect(firstSection).toHaveAttribute('aria-labelledby', (await firstHeading.getAttribute('id'))!);
+    await expect(firstSection.locator('p.section-description')).not.toBeEmpty();
+
     const cards = page.locator('wa-tab-panel[name="projects"] wa-card');
-    expect(await cards.count()).toBeGreaterThan(0);
-    await expect(cards.first().locator('h2')).not.toBeEmpty();
+    await expect(cards).toHaveCount(16);
+    await expect(cards.first().locator('h3')).not.toBeEmpty();
     await expect(cards.first().locator('a')).toHaveAttribute('href', /.+/);
 });
 

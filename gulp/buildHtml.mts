@@ -3,11 +3,11 @@ import gulp from 'gulp'
 import KEYS from 'jsdom-global/keys.js'
 import { gulpDom } from './gulpDom.mts'
 import { renderHardwareSection } from './renderHardware.mts'
-import { renderProjectsSection } from './renderProjects.mts'
+import { renderProjectsSections } from './renderProjects.mts'
 import { withTemporaryGlobals } from './windowGlobals.mts'
 import { contactPoints } from '../data/contactPoints.mjs'
 import { desktops, servers } from '../data/hardware.mjs'
-import { projects } from '../data/projects.mjs'
+import { projectSections } from '../data/projects.mjs'
 import type { DOMWindow } from 'jsdom'
 import type { apply as ApplyFunction, ApplyOptions } from 'microdata-tooling'
 import type { ContactPoint } from '../data/schema'
@@ -120,7 +120,7 @@ function renderHardware(document: Document): void {
 }
 
 function renderProjects(document: Document): void {
-    renderProjectsSection(document, 'wa-tab-panel[name="projects"] > section.projects', projects);
+    renderProjectsSections(document, 'wa-tab-panel[name="projects"]', projectSections);
 }
 
 /**
