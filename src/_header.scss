@@ -52,12 +52,12 @@ header span {
 }
 
 .theme-toggle:hover {
-    border-color: var(--wa-color-brand-fill-loud);
-    color: var(--wa-color-brand-fill-loud);
+    border-color: var(--site-link-hover-color, var(--wa-color-text-link));
+    color: var(--site-link-hover-color, var(--wa-color-text-link));
 }
 
 .theme-toggle:focus-visible {
-    outline: 2px solid var(--wa-color-focus);
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
     outline-offset: 2px;
 }
 
@@ -94,6 +94,14 @@ header span {
         font-size: var(--wa-font-size-xs);
         line-height: 1.4;
         overflow-wrap: anywhere;
+    }
+
+    header a {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        min-width: 24px;
+        min-height: 24px;
     }
 
     .theme-toggle {
