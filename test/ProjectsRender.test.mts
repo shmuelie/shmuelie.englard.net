@@ -29,7 +29,8 @@ test('renderProjectsSections emits labeled sections with descriptions, h3 card h
                     '@type': 'SoftwareSourceCode',
                     name: 'Shmuelie.Dsc',
                     description: 'DSC v3 libraries for .NET.',
-                    url: 'https://shmuelie.github.io/Shmuelie.Dsc/'
+                    url: 'https://shmuelie.github.io/Shmuelie.Dsc/',
+                    image: 'https://raw.githubusercontent.com/shmuelie/Shmuelie.Dsc/main/assets/social-preview.png'
                 }
             ]
         },
@@ -64,6 +65,14 @@ test('renderProjectsSections emits labeled sections with descriptions, h3 card h
     assert.equal(card.hasAttribute('itemscope'), true);
     assert.equal(card.getAttribute('itemtype'), 'https://schema.org/SoftwareSourceCode');
 
+    const cardImage = card.querySelector('img');
+    assert.ok(cardImage);
+    assert.equal(cardImage.getAttribute('slot'), 'media');
+    assert.equal(cardImage.getAttribute('itemprop'), 'image');
+    assert.equal(cardImage.getAttribute('src'), 'https://raw.githubusercontent.com/shmuelie/Shmuelie.Dsc/main/assets/social-preview.png');
+    assert.equal(cardImage.getAttribute('alt'), '');
+    assert.equal(cardImage.getAttribute('loading'), 'lazy');
+
     const cardHeading = card.querySelector('h3');
     assert.equal(cardHeading?.getAttribute('itemprop'), 'name');
     assert.equal(cardHeading?.textContent, 'Shmuelie.Dsc');
@@ -81,6 +90,7 @@ test('renderProjectsSections emits labeled sections with descriptions, h3 card h
     const second = renderedSections[1];
     assert.equal(second.getAttribute('aria-labelledby'), 'projects-web');
     assert.equal(second.querySelector('p.section-description'), null);
+    assert.equal(second.querySelector('.projects-grid wa-card img'), null);
 });
 
 test('renderProjectsSections skips empty sections and rejects duplicate or empty ids', () => {
