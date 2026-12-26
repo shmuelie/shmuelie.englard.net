@@ -103,6 +103,7 @@ export class BlogElement extends LitElement {
 
         section.blog-posts wa-card h2 button:focus-visible,
         section.blog-post .back-button:focus-visible,
+        section.blog-post .share-button:focus-visible,
         section.blog-post a:focus-visible,
         section.blog-error button:focus-visible,
         .blog-pagination button:focus-visible {
@@ -184,12 +185,72 @@ export class BlogElement extends LitElement {
             display: inline-block;
         }
 
+        section.blog-post .blog-post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
         section.blog-post time {
             font-style: italic;
             font-size: var(--wa-font-size-s);
             color: var(--wa-color-text-quiet);
-            display: block;
+        }
+
+        section.blog-post .share-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 24px;
+            min-height: 28px;
+            padding: 4px 10px;
+            border: 1px solid var(--wa-color-surface-border);
+            border-radius: var(--wa-border-radius-m);
+            background: none;
+            color: var(--wa-color-text-link);
+            font: inherit;
+            font-size: var(--wa-font-size-s);
+            cursor: pointer;
+        }
+
+        section.blog-post .share-button:hover {
+            color: var(--site-link-hover-color, var(--wa-color-text-link));
+            border-color: var(--site-link-hover-color, var(--wa-color-text-link));
+        }
+
+        section.blog-post .share-manual {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
             margin-bottom: 16px;
+            font-size: var(--wa-font-size-s);
+        }
+
+        section.blog-post .share-manual input {
+            flex: 1 1 240px;
+            min-height: 28px;
+            padding: 4px 8px;
+            border: 1px solid var(--wa-color-surface-border);
+            border-radius: var(--wa-border-radius-s);
+            background: var(--wa-color-surface-default);
+            color: var(--wa-color-text-normal);
+            font: inherit;
+        }
+
+        .share-feedback {
+            font-size: var(--wa-font-size-s);
+            color: var(--wa-color-text-quiet);
+            min-height: 1.25em;
+            margin-top: 8px;
+        }
+
+        .share-feedback:empty {
+            min-height: 0;
+            margin-top: 0;
         }
 
         .blog-pagination {
@@ -241,6 +302,7 @@ export class BlogElement extends LitElement {
     private loadGeneration: number = 0;
     private readonly hashSyncedKeys = new Set<'currentPage' | 'currentPost'>();
     private lastFailedSlug: string | null = null;
+    private shareInFlight: boolean = false;
 
     @state()
     private loading: boolean = false;
@@ -256,6 +318,12 @@ export class BlogElement extends LitElement {
 
     @state()
     private totalPages: number = 0;
+
+    @state()
+    private shareFeedback: string = '';
+
+    @state()
+    private manualShareUrl: string | null = null;
 
     @property({ attribute: 'current-page', type: Number, reflect: true })
     currentPage: number | null = null;
@@ -341,6 +409,67 @@ export class BlogElement extends LitElement {
         }
     }
 
+    private getShareUrl(post: Post): string {
+        if (post.slug) {
+            return `https://shmuelie.englard.net/blog/${encodeURIComponent(post.slug)}/`;
+        }
+        return window.location.href;
+    }
+
+    private async announceShareFeedback(message: string, postId: number | undefined): Promise<void> {
+        if (!this.isConnected || this.post?.id !== postId) {
+            return;
+        }
+        if (this.shareFeedback === message) {
+            this.shareFeedback = '';
+            await this.updateComplete;
+            if (!this.isConnected || this.post?.id !== postId) {
+                return;
+            }
+        }
+        this.shareFeedback = message;
+    }
+
+    private async sharePost(): Promise<void> {
+        const post = this.post;
+        if (!post || this.shareInFlight) {
+            return;
+        }
+        const postId = post.id;
+        const url = this.getShareUrl(post);
+        this.shareInFlight = true;
+        this.manualShareUrl = null;
+        try {
+            if (typeof navigator.share === 'function') {
+                try {
+                    await navigator.share({ title: post.title ?? document.title, url });
+                    await this.announceShareFeedback('Share completed.', postId);
+                    return;
+                } catch (err) {
+                    if (err instanceof DOMException && err.name === 'AbortError') {
+                        return;
+                    }
+                    // Fall through to clipboard copy if Web Share fails for another reason.
+                }
+            }
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                try {
+                    await navigator.clipboard.writeText(url);
+                    await this.announceShareFeedback('Link copied.', postId);
+                    return;
+                } catch {
+                    // Fall through to manual copy input.
+                }
+            }
+            if (this.isConnected && this.post?.id === postId) {
+                this.manualShareUrl = url;
+                await this.announceShareFeedback('Unable to copy automatically. Copy the link from the field below.', postId);
+            }
+        } finally {
+            this.shareInFlight = false;
+        }
+    }
+
     private async _resolveSlug(slug: string): Promise<void> {
         if (!this.blogApi) {
             return;
@@ -349,6 +478,8 @@ export class BlogElement extends LitElement {
         this.loading = true;
         this.error = null;
         this.lastFailedSlug = null;
+        this.shareFeedback = '';
+        this.manualShareUrl = null;
         this.post = null;
         try {
             const post = await this.blogApi.getPostBySlug(slug);
@@ -424,6 +555,8 @@ export class BlogElement extends LitElement {
         this.loading = true;
         this.error = null;
         this.lastFailedSlug = null;
+        this.shareFeedback = '';
+        this.manualShareUrl = null;
         this.posts = [];
         if (this.currentPost == null || this.post?.id !== this.currentPost) {
             this.post = null;
@@ -469,11 +602,11 @@ export class BlogElement extends LitElement {
     }
 
     override render() {
+        let content;
         if (this.loading) {
-            return html`<section class="blog-loading" role="status" aria-label="Loading blog posts"><div><wa-spinner aria-hidden="true"></wa-spinner><span class="sr-only">Loading blog posts…</span></div></section>`;
-        }
-        if (this.error) {
-            return html`
+            content = html`<section class="blog-loading" role="status" aria-label="Loading blog posts"><div><wa-spinner aria-hidden="true"></wa-spinner><span class="sr-only">Loading blog posts…</span></div></section>`;
+        } else if (this.error) {
+            content = html`
             <section class="blog-error" role="alert">
                 <h2>Unable to load blog</h2>
                 <p>${this.error}</p>
@@ -484,14 +617,17 @@ export class BlogElement extends LitElement {
                         : nothing}
                 </div>
             </section>`;
+        } else if (this.post) {
+            content = this.renderPost();
+        } else if (this.posts.length === 0) {
+            content = html`<section class="no-posts"><h2>No Posts</h2></section>`;
+        } else {
+            content = this.renderPostList();
         }
-        if (this.post) {
-            return this.renderPost();
-        }
-        if (this.posts.length === 0) {
-            return html`<section class="no-posts"><h2>No Posts</h2></section>`;
-        }
-        return this.renderPostList();
+        return html`
+            ${content}
+            <div class="share-feedback" role="status" aria-live="polite" aria-atomic="true">${this.shareFeedback}</div>
+        `;
     }
 
     private formatDate(value: string | undefined): string {
@@ -513,7 +649,15 @@ export class BlogElement extends LitElement {
                 <h2>${post.title}</h2>
             </div>
             ${post.featuredImage ? html`<img src="${post.featuredImage}" alt="${post.title ?? ''}" />` : nothing}
-            <time datetime="${post.publishedAt ?? ''}">${this.formatDate(post.publishedAt)}</time>
+            <div class="blog-post-meta">
+                <time datetime="${post.publishedAt ?? ''}">${this.formatDate(post.publishedAt)}</time>
+                <button type="button" class="share-button" @click=${() => this.sharePost()}>Share / Copy Link</button>
+            </div>
+            ${this.manualShareUrl ? html`
+            <div class="share-manual">
+                <label for="share-url-input">Post URL</label>
+                <input id="share-url-input" type="url" readonly .value=${this.manualShareUrl} @focus=${(e: FocusEvent) => (e.target as HTMLInputElement).select()} />
+            </div>` : nothing}
             <article>${unsafeHTML(DOMPurify.sanitize(unlazyImages(post.content ?? '')))}</article>
         </section>`;
     }

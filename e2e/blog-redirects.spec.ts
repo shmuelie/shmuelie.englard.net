@@ -30,6 +30,11 @@ test('static /blog/<slug>/ serves Open Graph tags + article content without JS',
     const html = await response.text();
     expect(html).toContain('<meta property="og:title" content="Hello World" />');
     expect(html).toContain('<meta property="og:type" content="article" />');
+    expect(html).toContain('<meta property="og:site_name" content="Shmueli Yosef Englard" />');
+    expect(html).toContain('<meta property="article:published_time"');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
+    expect(html).toContain('<meta name="twitter:title" content="Hello World" />');
+    expect(html).toContain('<meta name="twitter:image"');
     expect(html).toContain('rel="canonical" href="https://shmuelie.englard.net/blog/hello-world/"');
     expect(html).toContain('itemtype="https://schema.org/BlogPosting"');
     expect(html).toContain('Welcome to the blog');

@@ -180,6 +180,11 @@ function generateArticlePage(post: PostInfo): string {
     const title = escapeHtml(post.title ?? 'Blog Post');
     const description = escapeHtml(post.seoDescription ?? '');
     const image = post.featuredImage ?? '';
+    const defaultOgImage = `${SITE_ORIGIN}/og-image.png`;
+    const socialImage = image || defaultOgImage;
+    const socialImageAlt = image
+        ? title
+        : 'Shmueli Yosef Englard — Senior Software Engineer at Microsoft';
     const canonical = escapeHtml(buildCanonicalBlogUrl(SITE_ORIGIN, safeSlug));
     const appPath = `/?p=${encodeURIComponent(safeSlug)}`;
     const appUrl = `${SITE_ORIGIN}${appPath}`;
@@ -206,12 +211,22 @@ function generateArticlePage(post: PostInfo): string {
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>${title} - Shmueli Yosef Englard</title>
     <meta name="description" content="${description}" />
+    <meta property="og:site_name" content="Shmueli Yosef Englard" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:type" content="article" />
-    ${image ? `<meta property="og:image" content="${escapeHtml(image)}" />` : ''}
+    ${iso ? `<meta property="article:published_time" content="${escapeHtml(iso)}" />` : ''}
+    <meta property="og:image" content="${escapeHtml(socialImage)}" />
+    ${!image ? '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />' : ''}
+    <meta property="og:image:alt" content="${socialImageAlt}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Shmuelie" />
+    <meta name="twitter:creator" content="@Shmuelie" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${description}" />
+    <meta name="twitter:image" content="${escapeHtml(socialImage)}" />
+    <meta name="twitter:image:alt" content="${socialImageAlt}" />
     <script>${THEME_SCRIPT}</script>
     <link rel="stylesheet" href="/index.css" />
     <link rel="stylesheet" href="${WA_STYLES}/webawesome.css" />
