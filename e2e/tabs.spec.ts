@@ -72,7 +72,11 @@ test('the Projects tab navigates and renders grouped project sections', async ({
     const cards = page.locator('wa-tab-panel[name="projects"] wa-card');
     await expect(cards).toHaveCount(16);
     await expect(cards.first().locator('h3')).not.toBeEmpty();
+    await expect(cards.first().locator('img[slot="media"][itemprop="image"]')).toHaveAttribute('alt', '');
     await expect(cards.first().locator('a')).toHaveAttribute('href', /.+/);
+    const mediaImages = page.locator('wa-tab-panel[name="projects"] wa-card img[slot="media"]');
+    expect(await mediaImages.count()).toBeGreaterThan(0);
+    expect(await mediaImages.count()).toBeLessThan(16);
 });
 
 test('a #/rootTabs/projects hash restores the Projects tab on load', async ({ page }) => {
