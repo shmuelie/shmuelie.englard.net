@@ -6,7 +6,7 @@ wa-tab-panel[name="hardware"] > section:last-child {
     margin-bottom: 0;
 }
 
-wa-tab-panel[name="hardware"] > section > h1 {
+wa-tab-panel[name="hardware"] > section > h2 {
     font-size: var(--wa-font-size-xl);
     margin: 0 0 12px;
 }
@@ -23,8 +23,10 @@ wa-tab-panel[name="hardware"] wa-card {
     color: var(--wa-color-text-normal);
 }
 
-wa-tab-panel[name="hardware"] wa-card h2 {
+wa-tab-panel[name="hardware"] wa-card h3 {
     font-size: var(--wa-font-size-l);
+    line-height: var(--wa-line-height-condensed);
+    font-weight: 600;
     margin: 0 0 12px;
 }
 
@@ -41,11 +43,11 @@ wa-tab-panel[name="hardware"] td {
     border-bottom: 1px solid var(--wa-color-surface-border);
 }
 
-wa-tab-panel[name="hardware"] th {
+wa-tab-panel[name="hardware"] thead th {
     font-weight: 600;
 }
 
-wa-tab-panel[name="hardware"] td:first-child {
+wa-tab-panel[name="hardware"] tbody th[scope="row"] {
     white-space: nowrap;
     font-weight: 500;
     width: 1%;
@@ -75,7 +77,7 @@ wa-tab-panel[name="hardware"] td li + li {
         gap: 12px;
     }
 
-    wa-tab-panel[name="hardware"] td:first-child {
+    wa-tab-panel[name="hardware"] tbody th[scope="row"] {
         white-space: normal;
     }
 

@@ -10,7 +10,8 @@ test('a blog deep link opens the matching post with its inline image', async ({ 
 
     const blog = page.locator('blog-element');
     await expect(blog.locator('.blog-post')).toBeVisible();
-    await expect(blog.locator('.blog-post h1')).toContainText('Hello World');
+    await expect(blog.locator('.blog-post-header h2')).toContainText('Hello World');
+    await expect(blog.locator('.blog-post-header h2 button')).toHaveCount(0);
     await expect(blog.locator('.blog-post article')).toContainText('Welcome to the blog');
     await expect(blog.getByRole('img', { name: 'Inline illustration' }))
         .toHaveAttribute('src', 'https://dropinblog.net/inline/hello-inline.png');
@@ -29,7 +30,7 @@ test('keyboard users can open a post and return to the list', async ({ page }) =
     await open.focus();
     await expect(open).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(blog.locator('.blog-post h1')).toHaveText(/Hello World/);
+    await expect(blog.locator('.blog-post-header h2')).toHaveText('Hello World');
 
     const back = blog.getByRole('button', { name: 'Back to posts' });
     await back.focus();
@@ -51,7 +52,7 @@ test('browser history preserves the results page when leaving a post', async ({ 
 
     const lastPost = blog.getByRole('button', { name: 'Hostile Post' });
     await lastPost.click();
-    await expect(blog.locator('.blog-post h1')).toHaveText(/Hostile Post/);
+    await expect(blog.locator('.blog-post-header h2')).toHaveText('Hostile Post');
     await expect(page).toHaveURL(/\/theblogPost\/103(?:\/|$)/);
 
     await page.goBack();
@@ -60,5 +61,5 @@ test('browser history preserves the results page when leaving a post', async ({ 
     await expect(next).toBeDisabled();
 
     await page.goForward();
-    await expect(blog.locator('.blog-post h1')).toHaveText(/Hostile Post/);
+    await expect(blog.locator('.blog-post-header h2')).toHaveText('Hostile Post');
 });

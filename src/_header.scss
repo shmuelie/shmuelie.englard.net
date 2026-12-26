@@ -19,12 +19,13 @@ header .header-info {
     flex: 1;
 }
 
-header h1, header h2 {
+header h1, header .job-title {
     margin: 0;
 }
 
-header h2 {
+header .job-title {
     font-size: var(--wa-font-size-l);
+    line-height: var(--wa-line-height-condensed);
     font-weight: 500;
     color: var(--wa-color-text-quiet);
     margin-bottom: 6px;
@@ -83,7 +84,7 @@ header span {
         font-size: var(--wa-font-size-l);
     }
 
-    header h2 {
+    header .job-title {
         font-size: var(--wa-font-size-s);
         margin-bottom: 4px;
     }
