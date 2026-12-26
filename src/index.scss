@@ -4,6 +4,17 @@
 @use 'hardware';
 @use 'projects';
 
+:root,
+.wa-light {
+    --site-link-hover-color: var(--wa-color-brand-30);
+    --site-focus-color: var(--wa-color-text-link);
+}
+
+.wa-dark {
+    --site-link-hover-color: var(--wa-color-brand-80);
+    --site-focus-color: var(--wa-color-focus);
+}
+
 .skip-link {
     position: fixed;
     top: 8px;
@@ -23,7 +34,7 @@
 .skip-link:focus,
 .skip-link:focus-visible {
     transform: translateY(0);
-    outline: 2px solid var(--wa-color-text-link);
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
     outline-offset: 2px;
 }
 
@@ -68,7 +79,7 @@ body {
     margin-bottom: 16px;
 }
 
-wa-tab-panel[name="general"] h1 {
+wa-tab-panel[name="general"] h2 {
     font-size: var(--wa-font-size-xl);
     margin: 0 0 8px;
 }
@@ -114,7 +125,7 @@ shieldio-badge:not(:defined) {
 }
 
 .site-app main:focus-visible {
-    outline: 2px solid var(--wa-color-text-link);
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
     outline-offset: 2px;
 }
 
@@ -133,7 +144,7 @@ wa-tab-group::part(body) {
 }
 
 wa-tab-group::part(body):focus-visible {
-    outline: 2px solid var(--wa-color-text-link);
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
     outline-offset: -2px;
     border-radius: var(--wa-border-radius-s);
 }

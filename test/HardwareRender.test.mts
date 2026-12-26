@@ -33,11 +33,22 @@ test('renders single-entry items with and without links directly in the cell', (
     assert.equal(document.querySelector('section.desktops template'), null);
     const card = document.querySelector('section.desktops wa-card');
     assert.equal(card?.getAttribute('itemtype'), 'https://schema.org/Product');
-    assert.equal(card?.querySelector('h2')?.getAttribute('itemprop'), 'name');
+    const heading = card?.querySelector('h3');
+    assert.ok(heading);
+    assert.equal(heading.getAttribute('itemprop'), 'name');
+    assert.ok(heading.id);
+
+    const table = card?.querySelector('table');
+    assert.equal(table?.getAttribute('aria-labelledby'), heading.id);
+    const colHeaders = table?.querySelectorAll('thead th[scope="col"]');
+    assert.equal(colHeaders?.length, 2);
 
     const rows = document.querySelectorAll('section.desktops tbody tr');
     assert.equal(rows.length, 2);
     assert.equal(rows[0].getAttribute('itemtype'), 'https://schema.org/PropertyValue');
+    assert.equal(rows[0].children[0].tagName, 'TH');
+    assert.equal(rows[0].children[0].getAttribute('scope'), 'row');
+    assert.equal(rows[0].children[0].getAttribute('itemprop'), 'name');
 
     const cpuCell = rows[0].children[1];
     assert.equal(cpuCell.querySelector('ul'), null);

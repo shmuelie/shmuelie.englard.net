@@ -81,3 +81,36 @@ test('skip-to-content link becomes visible on focus and moves focus to main with
     await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
     expect(await page.evaluate(() => location.hash)).toBe('#/rootTabs/projects');
 });
+
+test('homepage maintains a single h1 heading outline and semantic hardware tables', async ({ page }) => {
+    await installMocks(page);
+    await page.goto('/');
+    await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
+
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('header p[itemprop="jobTitle"]')).toHaveText('Senior Software Engineer');
+    await expect(page.locator('wa-tab-panel[name="general"] h2')).toHaveText('About me');
+
+    await page.locator('wa-tab[panel="hardware"]').click();
+    const hardwareTables = page.locator('wa-tab-panel[name="hardware"] table');
+    const count = await hardwareTables.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+        const labelledBy = await hardwareTables.nth(i).getAttribute('aria-labelledby');
+        expect(labelledBy).toBeTruthy();
+        await expect(page.locator(`h3#${labelledBy}`)).toBeVisible();
+    }
+});
+
+test('mobile header contact links meet WCAG 2.5.8 24x24px minimum target size', async ({ page }) => {
+    await installMocks(page);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+
+    for (const selector of ['header a[itemprop="email"]', 'header a[itemprop="telephone"]']) {
+        const box = await page.locator(selector).boundingBox();
+        expect(box, `expected bounding box for ${selector}`).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(24);
+        expect(box!.height).toBeGreaterThanOrEqual(24);
+    }
+});

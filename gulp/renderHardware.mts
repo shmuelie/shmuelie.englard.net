@@ -40,6 +40,20 @@ export function renderHardwareEntry(document: Document, entry: HardwareEntry): N
     return document.createTextNode(entry.name);
 }
 
+function createHardwareHeadingId(document: Document, name: string): string {
+    const slug = name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'system';
+    const base = `hardware-${slug}`;
+    let id = base;
+    let suffix = 2;
+    while (document.getElementById(id)) {
+        id = `${base}-${suffix++}`;
+    }
+    return id;
+}
+
 export function renderHardwareSection(document: Document, sectionSelector: string, data: HardwareSystem[]): void {
     const section = document.querySelector(sectionSelector)!;
     const container = section.querySelector('div')!;
@@ -49,14 +63,17 @@ export function renderHardwareSection(document: Document, sectionSelector: strin
         const card = document.createElement('wa-card');
         card.setAttribute('itemscope', '');
         card.setAttribute('itemtype', 'https://schema.org/Product');
-        const heading = document.createElement('h2');
+        const headingId = createHardwareHeadingId(document, system.name);
+        const heading = document.createElement('h3');
+        heading.id = headingId;
         heading.setAttribute('itemprop', 'name');
         heading.textContent = system.name;
         card.appendChild(heading);
 
         const table = document.createElement('table');
+        table.setAttribute('aria-labelledby', headingId);
         const thead = document.createElement('thead');
-        thead.innerHTML = '<tr><th>Type</th><th>Item</th></tr>';
+        thead.innerHTML = '<tr><th scope="col">Type</th><th scope="col">Item</th></tr>';
         table.appendChild(thead);
 
         const tbody = document.createElement('tbody');
@@ -65,7 +82,8 @@ export function renderHardwareSection(document: Document, sectionSelector: strin
             row.setAttribute('itemprop', 'additionalProperty');
             row.setAttribute('itemscope', '');
             row.setAttribute('itemtype', 'https://schema.org/PropertyValue');
-            const typeCell = document.createElement('td');
+            const typeCell = document.createElement('th');
+            typeCell.setAttribute('scope', 'row');
             typeCell.setAttribute('itemprop', 'name');
             typeCell.textContent = item.type;
             row.appendChild(typeCell);
