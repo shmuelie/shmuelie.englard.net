@@ -51,3 +51,37 @@ test('manual theme toggle flips the theme and persists across reloads', async ({
     await expect(page.locator('html')).toHaveClass(/wa-dark/);
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('hover text and focus outline tokens satisfy WCAG 1.4.3 and 1.4.11 in both themes', async ({ page }) => {
+    await installMocks(page);
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    const light = await page.evaluate(() => {
+        const s = getComputedStyle(document.documentElement);
+        return {
+            focus: s.getPropertyValue('--site-focus-color').trim(),
+            link: s.getPropertyValue('--wa-color-text-link').trim(),
+            waFocus: s.getPropertyValue('--wa-color-focus').trim(),
+            hover: s.getPropertyValue('--site-link-hover-color').trim(),
+            loud: s.getPropertyValue('--wa-color-brand-fill-loud').trim(),
+        };
+    });
+    expect(light.focus).toBe(light.link);
+    expect(light.focus).not.toBe(light.waFocus);
+    expect(light.hover).not.toBe(light.loud);
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(page.locator('html')).toHaveClass(/wa-dark/);
+    const dark = await page.evaluate(() => {
+        const s = getComputedStyle(document.documentElement);
+        return {
+            focus: s.getPropertyValue('--site-focus-color').trim(),
+            waFocus: s.getPropertyValue('--wa-color-focus').trim(),
+            hover: s.getPropertyValue('--site-link-hover-color').trim(),
+            loud: s.getPropertyValue('--wa-color-brand-fill-loud').trim(),
+        };
+    });
+    expect(dark.focus).toBe(dark.waFocus);
+    expect(dark.hover).not.toBe(dark.loud);
+});

@@ -47,3 +47,16 @@ test('core navigation and theme controls still initialize when shieldsio-element
     await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
     await page.waitForFunction(() => location.hash === '#/rootTabs/projects');
 });
+
+test('mobile header contact links meet WCAG 2.5.8 24x24px minimum target size', async ({ page }) => {
+    await installMocks(page);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+
+    for (const selector of ['header a[itemprop="email"]', 'header a[itemprop="telephone"]']) {
+        const box = await page.locator(selector).boundingBox();
+        expect(box, `expected bounding box for ${selector}`).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(24);
+        expect(box!.height).toBeGreaterThanOrEqual(24);
+    }
+});
