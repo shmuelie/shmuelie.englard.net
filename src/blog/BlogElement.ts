@@ -134,13 +134,29 @@ export class BlogElement extends LitElement {
             color: var(--site-link-hover-color, var(--wa-color-text-link));
         }
 
-        section.blog-post h1 {
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        section.blog-post .blog-post-header {
             display: flex;
             align-items: center;
             gap: 12px;
+            margin: 0 0 12px;
+        }
+
+        section.blog-post .blog-post-header h2 {
             font-size: var(--wa-font-size-2xl);
             line-height: var(--wa-line-height-condensed);
-            margin: 0 0 12px;
+            margin: 0;
         }
 
         section.blog-post img {
@@ -213,7 +229,7 @@ export class BlogElement extends LitElement {
                 --spacing: 12px;
             }
 
-            section.blog-post h1 {
+            section.blog-post .blog-post-header h2 {
                 font-size: var(--wa-font-size-xl);
             }
         }
@@ -454,12 +470,12 @@ export class BlogElement extends LitElement {
 
     override render() {
         if (this.loading) {
-            return html`<section class="blog-loading"><div><wa-spinner></wa-spinner></div></section>`;
+            return html`<section class="blog-loading" role="status" aria-label="Loading blog posts"><div><wa-spinner aria-hidden="true"></wa-spinner><span class="sr-only">Loading blog posts…</span></div></section>`;
         }
         if (this.error) {
             return html`
             <section class="blog-error" role="alert">
-                <h1>Unable to load blog</h1>
+                <h2>Unable to load blog</h2>
                 <p>${this.error}</p>
                 <div class="blog-error-actions">
                     <button type="button" class="retry-button" @click=${() => this.retryLoad()}>Retry</button>
@@ -473,7 +489,7 @@ export class BlogElement extends LitElement {
             return this.renderPost();
         }
         if (this.posts.length === 0) {
-            return html`<section class="no-posts"><h1>No Posts</h1></section>`;
+            return html`<section class="no-posts"><h2>No Posts</h2></section>`;
         }
         return this.renderPostList();
     }
@@ -492,10 +508,10 @@ export class BlogElement extends LitElement {
         const post = this.post!;
         return html`
         <section class="blog-post">
-            <h1>
-                <button type="button" class="back-button" aria-label="Back to posts" @click=${() => this.currentPost = null}>←</button>
-                <span>${post.title}</span>
-            </h1>
+            <div class="blog-post-header">
+                <button type="button" class="back-button" aria-label="Back to posts" @click=${() => this.currentPost = null}><span aria-hidden="true">←</span></button>
+                <h2>${post.title}</h2>
+            </div>
             ${post.featuredImage ? html`<img src="${post.featuredImage}" alt="${post.title ?? ''}" />` : nothing}
             <time datetime="${post.publishedAt ?? ''}">${this.formatDate(post.publishedAt)}</time>
             <article>${unsafeHTML(DOMPurify.sanitize(unlazyImages(post.content ?? '')))}</article>
@@ -520,7 +536,7 @@ export class BlogElement extends LitElement {
                 </wa-card>`)}
             </div>
             ${this.totalPages > 1 ? html`
-            <nav class="blog-pagination">
+            <nav class="blog-pagination" aria-label="Blog pagination">
                 <button ?disabled=${(this.currentPage ?? 0) <= 0}
                     @click=${() => { if ((this.currentPage ?? 0) > 0) this.currentPage = (this.currentPage ?? 0) - 1; }}>
                     ← Previous

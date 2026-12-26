@@ -183,6 +183,9 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         await waitForLoading(element);
 
         assert.equal(section(element), 'blog-loading');
+        const loadingSection = element.shadowRoot.querySelector('section.blog-loading');
+        assert.equal(loadingSection?.getAttribute('role'), 'status');
+        assert.equal(loadingSection?.getAttribute('aria-label'), 'Loading blog posts');
         assert.ok(element.shadowRoot.querySelector('wa-spinner'), 'expected a spinner while loading');
 
         // Resolve and let the load settle so it doesn't dispatch after the test.
@@ -221,6 +224,8 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         const element = await createConfiguredElement();
 
         assert.equal(section(element), 'no-posts');
+        assert.equal(element.shadowRoot.querySelector('h1'), null);
+        assert.equal(element.shadowRoot.querySelector('h2')?.textContent, 'No Posts');
     });
 
     it('renders a single post when current-post is set', async () => {
@@ -242,7 +247,10 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         await element.updateComplete;
 
         assert.equal(section(element), 'blog-post');
-        assert.equal(element.shadowRoot.querySelector('h1 span:last-child')?.textContent, 'Post 2');
+        assert.equal(element.shadowRoot.querySelector('h1'), null);
+        const postHeading = element.shadowRoot.querySelector('.blog-post h2');
+        assert.equal(postHeading?.textContent, 'Post 2');
+        assert.equal(postHeading?.querySelector('.back-button'), null);
     });
 
     it('sanitizes hostile CMS HTML before rendering a post body', async () => {
@@ -346,6 +354,9 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         };
 
         const element = await createConfiguredElement();
+
+        const paginationNav = element.shadowRoot.querySelector('nav.blog-pagination');
+        assert.equal(paginationNav?.getAttribute('aria-label'), 'Blog pagination');
 
         const buttons = () => element.shadowRoot.querySelectorAll<HTMLButtonElement>('.blog-pagination button');
         const assertPage = (page: number) => {

@@ -48,6 +48,26 @@ test('core navigation and theme controls still initialize when shieldsio-element
     await page.waitForFunction(() => location.hash === '#/rootTabs/projects');
 });
 
+test('homepage maintains a single h1 heading outline and semantic hardware tables', async ({ page }) => {
+    await installMocks(page);
+    await page.goto('/');
+    await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
+
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('header p[itemprop="jobTitle"]')).toHaveText('Senior Software Engineer');
+    await expect(page.locator('wa-tab-panel[name="general"] h2')).toHaveText('About me');
+
+    await page.locator('wa-tab[panel="hardware"]').click();
+    const hardwareTables = page.locator('wa-tab-panel[name="hardware"] table');
+    const count = await hardwareTables.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+        const labelledBy = await hardwareTables.nth(i).getAttribute('aria-labelledby');
+        expect(labelledBy).toBeTruthy();
+        await expect(page.locator(`h3#${labelledBy}`)).toBeVisible();
+    }
+});
+
 test('mobile header contact links meet WCAG 2.5.8 24x24px minimum target size', async ({ page }) => {
     await installMocks(page);
     await page.setViewportSize({ width: 375, height: 667 });

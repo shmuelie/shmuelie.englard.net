@@ -9,7 +9,7 @@ test('static /blog/<slug>/ redirects to the interactive /?p=<slug> view', async 
     await page.goto('/blog/hello-world/');
     await page.waitForURL((url) => url.pathname === '/' && url.searchParams.get('p') === 'hello-world');
 
-    await expect(page.locator('blog-element .blog-post h1')).toContainText('Hello World');
+    await expect(page.locator('blog-element .blog-post-header h2')).toContainText('Hello World');
 });
 
 test('RSS entry /blog/?p=<slug> redirects to the interactive /?p=<slug> view', async ({ page }) => {
@@ -18,7 +18,7 @@ test('RSS entry /blog/?p=<slug> redirects to the interactive /?p=<slug> view', a
     await page.goto('/blog/?p=second-post');
     await page.waitForURL((url) => url.pathname === '/' && url.searchParams.get('p') === 'second-post');
 
-    await expect(page.locator('blog-element .blog-post h1')).toContainText('Second Post');
+    await expect(page.locator('blog-element .blog-post-header h2')).toContainText('Second Post');
 });
 
 // Crawlers and social unfurlers fetch the static page without running JS, so the
