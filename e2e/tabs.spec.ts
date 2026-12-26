@@ -33,9 +33,9 @@ test('the Hardware tab renders multi-entry categories as stacked lists with inde
     await expect(page.locator('wa-tab-panel[name="hardware"]')).toBeVisible();
 
     const monitorRow = page.locator('wa-tab-panel[name="hardware"] section.desktops tr', {
-        has: page.locator('td:first-child', { hasText: /^Monitor$/ }),
+        has: page.locator('th[scope="row"]', { hasText: /^Monitor$/ }),
     });
-    const monitorEntries = monitorRow.locator('td:nth-child(2) ul > li');
+    const monitorEntries = monitorRow.locator('td ul > li');
     await expect(monitorEntries).toHaveCount(2);
     await expect(monitorEntries.nth(0).locator('a')).toHaveText('2x V7 L27HAS2K-2NR');
     await expect(monitorEntries.nth(0).locator('a')).toHaveAttribute('href', /v7world\.com/);
@@ -43,10 +43,10 @@ test('the Hardware tab renders multi-entry categories as stacked lists with inde
     await expect(monitorEntries.nth(1).locator('a')).toHaveAttribute('href', /samsung\.com/);
 
     const nvmeRow = page.locator('wa-tab-panel[name="hardware"] section.servers tr', {
-        has: page.locator('td:first-child', { hasText: /^Storage \(NVMe\)$/ }),
+        has: page.locator('th[scope="row"]', { hasText: /^Storage \(NVMe\)$/ }),
     });
-    await expect(nvmeRow.locator('td:nth-child(2) ul > li')).toHaveCount(7);
-    await expect(nvmeRow.locator('td:nth-child(2) ul > li > a')).toHaveCount(7);
+    await expect(nvmeRow.locator('td ul > li')).toHaveCount(7);
+    await expect(nvmeRow.locator('td ul > li > a')).toHaveCount(7);
 });
 
 // The Projects tab is rendered statically at build time from data/projects.mjs,
@@ -72,7 +72,11 @@ test('the Projects tab navigates and renders grouped project sections', async ({
     const cards = page.locator('wa-tab-panel[name="projects"] wa-card');
     await expect(cards).toHaveCount(16);
     await expect(cards.first().locator('h3')).not.toBeEmpty();
+    await expect(cards.first().locator('img[slot="media"][itemprop="image"]')).toHaveAttribute('alt', '');
     await expect(cards.first().locator('a')).toHaveAttribute('href', /.+/);
+    const mediaImages = page.locator('wa-tab-panel[name="projects"] wa-card img[slot="media"]');
+    expect(await mediaImages.count()).toBeGreaterThan(0);
+    expect(await mediaImages.count()).toBeLessThan(16);
 });
 
 test('a #/rootTabs/projects hash restores the Projects tab on load', async ({ page }) => {
@@ -112,6 +116,19 @@ test('the Projects tab scrolls internally instead of overflowing the page', asyn
     expect(metrics.bodyScrollH).toBeGreaterThan(metrics.bodyClientH);
     // The page itself never scrolls: the root is overflow:hidden.
     expect(metrics.pageScrollH).toBeLessThanOrEqual(metrics.pageClientH);
+
+    // Keyboard users can focus the scrollable tab-body container and scroll it with keys.
+    const tabBody = page.getByRole('region', { name: 'Tab content' });
+    await expect(tabBody).toHaveAttribute('tabindex', '0');
+    await tabBody.focus();
+    await page.keyboard.press('PageDown');
+
+    await expect.poll(async () => {
+        return page.evaluate(() => {
+            const tg = document.querySelector('wa-tab-group')!;
+            return tg.shadowRoot!.querySelector('[part~="body"]')!.scrollTop;
+        });
+    }).toBeGreaterThan(0);
 });
 
 // Regression guard for #29: the window/document must never scroll on any tab at

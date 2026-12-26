@@ -7,10 +7,38 @@ export interface ProjectSection {
     projects: SoftwareSourceCode[];
 }
 
+function resolveImageUrl(image: SoftwareSourceCode['image']): string | null {
+    if (typeof image === 'string') {
+        const trimmed = image.trim();
+        return trimmed.length > 0 ? trimmed : null;
+    }
+    if (image && typeof image === 'object' && !Array.isArray(image)) {
+        const candidate = (image as { contentUrl?: unknown; url?: unknown }).contentUrl
+            ?? (image as { url?: unknown }).url;
+        if (typeof candidate === 'string') {
+            const trimmed = candidate.trim();
+            return trimmed.length > 0 ? trimmed : null;
+        }
+    }
+    return null;
+}
+
 function renderProjectCard(document: Document, project: SoftwareSourceCode): HTMLElement {
     const card = document.createElement('wa-card');
     card.setAttribute('itemscope', '');
     card.setAttribute('itemtype', 'https://schema.org/SoftwareSourceCode');
+
+    const imageUrl = resolveImageUrl(project.image);
+    if (imageUrl) {
+        const img = document.createElement('img');
+        img.setAttribute('slot', 'media');
+        img.setAttribute('itemprop', 'image');
+        img.src = imageUrl;
+        img.alt = '';
+        img.setAttribute('loading', 'lazy');
+        img.setAttribute('decoding', 'async');
+        card.appendChild(img);
+    }
 
     const projectName = typeof project.name === 'string' ? project.name.trim() : '';
 

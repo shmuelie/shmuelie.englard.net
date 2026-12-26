@@ -3,16 +3,16 @@ a {
 }
 
 a:hover {
-    color: var(--wa-color-brand-fill-loud);
+    color: var(--site-link-hover-color, var(--wa-color-text-link));
 }
 
 a:active {
-    color: var(--wa-color-brand-fill-loud);
+    color: var(--site-link-hover-color, var(--wa-color-text-link));
 }
 
 a:focus-visible {
-    color: var(--wa-color-brand-fill-loud);
-    outline: 2px solid var(--wa-color-focus);
+    color: var(--site-link-hover-color, var(--wa-color-text-link));
+    outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
     outline-offset: 2px;
     border-radius: var(--wa-border-radius-s);
 }

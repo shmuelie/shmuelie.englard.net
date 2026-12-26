@@ -36,6 +36,15 @@ wa-tab-panel[name="projects"] wa-card::part(body) {
     flex: 1;
 }
 
+wa-tab-panel[name="projects"] wa-card img[slot="media"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    background-color: var(--wa-color-surface-lowered);
+}
+
 wa-tab-panel[name="projects"] wa-card h3 {
     font-size: var(--wa-font-size-l);
     line-height: var(--wa-line-height-condensed);

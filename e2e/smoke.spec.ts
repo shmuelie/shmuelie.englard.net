@@ -43,6 +43,24 @@ test('core navigation and theme controls still initialize when shieldsio-element
     await page.goto('/');
     await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
 
+    const repoBadge = page.locator('.repo-badges a[aria-label="GitHub Repo"]');
+    await expect(repoBadge).toBeVisible();
+    await expect(repoBadge).toContainText('GitHub Repo');
+
+    const contactLinks = page.locator('section[itemprop="contactPoint"] a');
+    const contactCount = await contactLinks.count();
+    expect(contactCount).toBeGreaterThan(20);
+    for (let i = 0; i < contactCount; i++) {
+        const link = contactLinks.nth(i);
+        const label = await link.getAttribute('aria-label');
+        const href = await link.getAttribute('href');
+        expect(label, `contact link ${i} must have aria-label`).toBeTruthy();
+        expect(href, `contact link ${label} must use https://`).toMatch(/^https:\/\//);
+    }
+    const firstBox = await contactLinks.first().boundingBox();
+    expect(firstBox!.width).toBeGreaterThan(10);
+    expect(firstBox!.height).toBeGreaterThan(10);
+
     await page.locator('wa-tab[panel="projects"]').click();
     await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
     await page.waitForFunction(() => location.hash === '#/rootTabs/projects');
@@ -63,4 +81,53 @@ test('home page ships complete Open Graph, Twitter Card, and valid 1200x630 og-i
     const bytes = await imgResponse.body();
     // PNG magic header: 89 50 4E 47 0D 0A 1A 0A
     expect(bytes.subarray(0, 8)).toEqual(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+});
+
+test('skip-to-content link becomes visible on focus and moves focus to main without breaking tabs', async ({ page }) => {
+    await installMocks(page);
+    await page.goto('/#/rootTabs/projects');
+    await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
+
+    await page.keyboard.press('Tab');
+    const skipLink = page.locator('a.skip-link');
+    await expect(skipLink).toBeFocused();
+    await expect(skipLink).toBeInViewport();
+
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main#main-content')).toBeFocused();
+    await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
+    expect(await page.evaluate(() => location.hash)).toBe('#/rootTabs/projects');
+});
+
+test('homepage maintains a single h1 heading outline and semantic hardware tables', async ({ page }) => {
+    await installMocks(page);
+    await page.goto('/');
+    await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
+
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('header p[itemprop="jobTitle"]')).toHaveText('Senior Software Engineer');
+    await expect(page.locator('wa-tab-panel[name="general"] h2')).toHaveText('About me');
+
+    await page.locator('wa-tab[panel="hardware"]').click();
+    const hardwareTables = page.locator('wa-tab-panel[name="hardware"] table');
+    const count = await hardwareTables.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+        const labelledBy = await hardwareTables.nth(i).getAttribute('aria-labelledby');
+        expect(labelledBy).toBeTruthy();
+        await expect(page.locator(`h3#${labelledBy}`)).toBeVisible();
+    }
+});
+
+test('mobile header contact links meet WCAG 2.5.8 24x24px minimum target size', async ({ page }) => {
+    await installMocks(page);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+
+    for (const selector of ['header a[itemprop="email"]', 'header a[itemprop="telephone"]']) {
+        const box = await page.locator(selector).boundingBox();
+        expect(box, `expected bounding box for ${selector}`).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(24);
+        expect(box!.height).toBeGreaterThanOrEqual(24);
+    }
 });

@@ -51,15 +51,29 @@ function sanitizeCmsHtml(html: string): string {
  */
 const THEME_SCRIPT = `
         (function () {
+            var storageKey = "theme";
             var query = window.matchMedia("(prefers-color-scheme: dark)");
+            function getStoredTheme() {
+                try {
+                    var value = window.localStorage.getItem(storageKey);
+                    return value === "dark" || value === "light" ? value : null;
+                } catch (e) {
+                    return null;
+                }
+            }
             function applyTheme(isDark) {
                 var root = document.documentElement;
                 root.classList.toggle("wa-dark", isDark);
                 root.classList.toggle("wa-light", !isDark);
                 root.style.colorScheme = isDark ? "dark" : "light";
             }
-            applyTheme(query.matches);
-            query.addEventListener("change", function (event) { applyTheme(event.matches); });
+            var stored = getStoredTheme();
+            applyTheme(stored ? stored === "dark" : query.matches);
+            query.addEventListener("change", function (event) {
+                if (!getStoredTheme()) {
+                    applyTheme(event.matches);
+                }
+            });
         })();
     `;
 
@@ -220,7 +234,7 @@ function generateArticlePage(post: PostInfo): string {
     <style>
         main.blog-static { margin: 10px auto; padding: 20px; max-width: 60em; }
         main.blog-static > nav { margin-bottom: 16px; }
-        main.blog-static img { max-width: 100%; height: auto; border-radius: var(--wa-border-radius-medium); }
+        main.blog-static img { max-width: 100%; height: auto; border-radius: var(--wa-border-radius-m); }
         main.blog-static time { font-style: italic; display: block; margin-bottom: 16px; }
         main.blog-static .app-link { display: inline-block; margin-top: 24px; }
     </style>
