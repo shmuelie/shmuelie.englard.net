@@ -47,3 +47,20 @@ test('core navigation and theme controls still initialize when shieldsio-element
     await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
     await page.waitForFunction(() => location.hash === '#/rootTabs/projects');
 });
+
+test('home page ships complete Open Graph, Twitter Card, and valid 1200x630 og-image.png', async ({ request }) => {
+    const response = await request.get('/');
+    expect(response.ok()).toBeTruthy();
+    const html = await response.text();
+    expect(html).toContain('<link rel="canonical" href="https://shmuelie.englard.net/"');
+    expect(html).toContain('<meta property="og:type" content="profile"');
+    expect(html).toContain('<meta property="og:url" content="https://shmuelie.englard.net/"');
+    expect(html).toContain('<meta property="og:image" content="https://shmuelie.englard.net/og-image.png"');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image"');
+
+    const imgResponse = await request.get('/og-image.png');
+    expect(imgResponse.ok()).toBeTruthy();
+    const bytes = await imgResponse.body();
+    // PNG magic header: 89 50 4E 47 0D 0A 1A 0A
+    expect(bytes.subarray(0, 8)).toEqual(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+});

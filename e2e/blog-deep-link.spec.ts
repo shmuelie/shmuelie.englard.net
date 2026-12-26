@@ -18,6 +18,24 @@ test('a blog deep link opens the matching post with its inline image', async ({ 
     // The blog tab is activated and the deep-link URL is preserved.
     await expect(page.locator('wa-tab-panel[name="blog"]')).toBeVisible();
     expect(new URL(page.url()).searchParams.get('p')).toBe('hello-world');
+
+    // Share / Copy Link copies the canonical /blog/<slug>/ URL and announces confirmation.
+    await page.evaluate(() => {
+        (window as any).__copied = null;
+        Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+        Object.defineProperty(navigator, 'clipboard', {
+            value: {
+                writeText: async (text: string) => {
+                    (window as any).__copied = text;
+                }
+            },
+            configurable: true
+        });
+    });
+    const shareButton = blog.getByRole('button', { name: 'Share / Copy Link' });
+    await shareButton.click();
+    await expect(blog.locator('.share-feedback')).toHaveText('Link copied.');
+    expect(await page.evaluate(() => (window as any).__copied)).toBe('https://shmuelie.englard.net/blog/hello-world/');
 });
 
 test('keyboard users can open a post and return to the list', async ({ page }) => {

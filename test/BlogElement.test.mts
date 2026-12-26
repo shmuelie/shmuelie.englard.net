@@ -518,4 +518,75 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         assert.equal(element.currentPage, 2);
         assert.equal(element.shadowRoot.querySelector('.blog-posts h2')?.textContent, 'Page 3');
     });
+
+    it('shares canonical post URL via Web Share API, clipboard, or manual fallback', async () => {
+        routes.posts = () => ({
+            success: true,
+            code: 200,
+            data: { posts: [{ id: 10, title: 'Shareable' }], pagination: { last_page: 1 } }
+        });
+        routes.post = () => ({
+            success: true,
+            code: 200,
+            data: { post: { id: 10, slug: 'shareable-post', title: 'Shareable', content: '<p>Hi</p>' } }
+        });
+
+        const element = await createConfiguredElement();
+        const shown = nextChange(element);
+        element.setAttribute('current-post', '10');
+        await shown;
+        await element.updateComplete;
+
+        const shareBtn = element.shadowRoot.querySelector<HTMLButtonElement>('.share-button');
+        assert.ok(shareBtn, 'expected a share button on the post');
+
+        const origShareDesc = Object.getOwnPropertyDescriptor(navigator, 'share');
+        const origClipboardDesc = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+        try {
+            let sharedPayload: { title?: string; url?: string } | null = null;
+            Object.defineProperty(navigator, 'share', {
+                value: async (data: { title?: string; url?: string }) => { sharedPayload = data; },
+                configurable: true
+            });
+            shareBtn.click();
+            await delay(10);
+            await element.updateComplete;
+            assert.deepEqual(sharedPayload, {
+                title: 'Shareable',
+                url: 'https://shmuelie.englard.net/blog/shareable-post/'
+            });
+            assert.equal(element.shadowRoot.querySelector('.share-feedback')?.textContent, 'Share completed.');
+
+            let copied: string | null = null;
+            Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+            Object.defineProperty(navigator, 'clipboard', {
+                value: { writeText: async (text: string) => { copied = text; } },
+                configurable: true
+            });
+            shareBtn.click();
+            await delay(10);
+            await element.updateComplete;
+            assert.equal(copied, 'https://shmuelie.englard.net/blog/shareable-post/');
+            assert.equal(element.shadowRoot.querySelector('.share-feedback')?.textContent, 'Link copied.');
+
+            Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+            shareBtn.click();
+            await delay(10);
+            await element.updateComplete;
+            const manualInput = element.shadowRoot.querySelector<HTMLInputElement>('#share-url-input');
+            assert.ok(manualInput, 'expected manual URL fallback input');
+            assert.equal(manualInput.value, 'https://shmuelie.englard.net/blog/shareable-post/');
+        } finally {
+            if (origShareDesc) {
+                Object.defineProperty(navigator, 'share', origShareDesc);
+            } else {
+                delete (navigator as any).share;
+            }
+            if (origClipboardDesc) {
+                Object.defineProperty(navigator, 'clipboard', origClipboardDesc);
+            } else {
+                delete (navigator as any).clipboard;
+            }
+        }
+    });
 });
