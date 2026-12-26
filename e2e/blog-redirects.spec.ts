@@ -33,6 +33,9 @@ test('static /blog/<slug>/ serves Open Graph tags + article content without JS',
     expect(html).toContain('rel="canonical" href="https://shmuelie.englard.net/blog/hello-world/"');
     expect(html).toContain('itemtype="https://schema.org/BlogPosting"');
     expect(html).toContain('Welcome to the blog');
+    expect(html).toContain('var(--wa-border-radius-m)');
+    expect(html).not.toContain('var(--wa-border-radius-medium)');
+    expect(html).toContain('window.localStorage.getItem(storageKey)');
 });
 
 test.describe('static article without JavaScript', () => {

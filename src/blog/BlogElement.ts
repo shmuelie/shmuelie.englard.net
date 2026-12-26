@@ -34,8 +34,8 @@ export class BlogElement extends LitElement {
         }
 
         section.blog-error button:hover {
-            color: var(--wa-color-brand-fill-loud);
-            border-color: var(--wa-color-brand-fill-loud);
+            color: var(--site-link-hover-color, var(--wa-color-text-link));
+            border-color: var(--site-link-hover-color, var(--wa-color-text-link));
         }
 
         section.blog-posts > div {
@@ -103,9 +103,10 @@ export class BlogElement extends LitElement {
 
         section.blog-posts wa-card h2 button:focus-visible,
         section.blog-post .back-button:focus-visible,
+        section.blog-post a:focus-visible,
         section.blog-error button:focus-visible,
         .blog-pagination button:focus-visible {
-            outline: 2px solid var(--wa-color-focus);
+            outline: 2px solid var(--site-focus-color, var(--wa-color-text-link));
             outline-offset: 2px;
             border-radius: var(--wa-border-radius-s);
         }
@@ -129,8 +130,8 @@ export class BlogElement extends LitElement {
         }
 
         section.blog-post .back-button:hover {
-            border-color: var(--wa-color-brand-fill-loud);
-            color: var(--wa-color-brand-fill-loud);
+            border-color: var(--site-link-hover-color, var(--wa-color-text-link));
+            color: var(--site-link-hover-color, var(--wa-color-text-link));
         }
 
         .sr-only {
@@ -175,7 +176,7 @@ export class BlogElement extends LitElement {
         section.blog-post a:hover,
         section.blog-post a:active,
         section.blog-post a:focus-visible {
-            color: var(--wa-color-brand-fill-loud);
+            color: var(--site-link-hover-color, var(--wa-color-text-link));
         }
 
         section.blog-post a.badge {
@@ -210,8 +211,8 @@ export class BlogElement extends LitElement {
         }
 
         .blog-pagination button:hover:not(:disabled) {
-            color: var(--wa-color-brand-fill-loud);
-            border-color: var(--wa-color-brand-fill-loud);
+            color: var(--site-link-hover-color, var(--wa-color-text-link));
+            border-color: var(--site-link-hover-color, var(--wa-color-text-link));
         }
 
         .blog-pagination button:disabled {

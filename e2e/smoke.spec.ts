@@ -67,3 +67,16 @@ test('homepage maintains a single h1 heading outline and semantic hardware table
         await expect(page.locator(`h3#${labelledBy}`)).toBeVisible();
     }
 });
+
+test('mobile header contact links meet WCAG 2.5.8 24x24px minimum target size', async ({ page }) => {
+    await installMocks(page);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+
+    for (const selector of ['header a[itemprop="email"]', 'header a[itemprop="telephone"]']) {
+        const box = await page.locator(selector).boundingBox();
+        expect(box, `expected bounding box for ${selector}`).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(24);
+        expect(box!.height).toBeGreaterThanOrEqual(24);
+    }
+});
