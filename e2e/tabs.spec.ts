@@ -112,6 +112,19 @@ test('the Projects tab scrolls internally instead of overflowing the page', asyn
     expect(metrics.bodyScrollH).toBeGreaterThan(metrics.bodyClientH);
     // The page itself never scrolls: the root is overflow:hidden.
     expect(metrics.pageScrollH).toBeLessThanOrEqual(metrics.pageClientH);
+
+    // Keyboard users can focus the scrollable tab-body container and scroll it with keys.
+    const tabBody = page.getByRole('region', { name: 'Tab content' });
+    await expect(tabBody).toHaveAttribute('tabindex', '0');
+    await tabBody.focus();
+    await page.keyboard.press('PageDown');
+
+    await expect.poll(async () => {
+        return page.evaluate(() => {
+            const tg = document.querySelector('wa-tab-group')!;
+            return tg.shadowRoot!.querySelector('[part~="body"]')!.scrollTop;
+        });
+    }).toBeGreaterThan(0);
 });
 
 // Regression guard for #29: the window/document must never scroll on any tab at

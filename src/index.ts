@@ -14,7 +14,28 @@ import('https://unpkg.com/shieldsio-elements@1.1.1').catch(() => {});
 
 initThemeToggle(document.querySelector<HTMLButtonElement>("#theme-toggle"));
 
+const skipLink = document.querySelector<HTMLAnchorElement>("a.skip-link");
+const mainContent = document.querySelector<HTMLElement>("#main-content");
+if (skipLink && mainContent) {
+    skipLink.addEventListener("click", function (e: MouseEvent) {
+        e.preventDefault();
+        mainContent.focus();
+    });
+}
+
 const rootTabs = document.querySelector("wa-tab-group")!;
+// Ensure the scrollable tab-group body is explicitly keyboard-focusable across
+// browsers (including Safari and older browsers that do not auto-focus scroll
+// containers) so keyboard-only users can scroll tab content with Arrow/Page keys.
+customElements.whenDefined("wa-tab-group").then(async function () {
+    await (rootTabs as any).updateComplete;
+    const body = rootTabs.shadowRoot?.querySelector<HTMLElement>('[part~="body"]');
+    if (body) {
+        body.tabIndex = 0;
+        body.setAttribute("role", "region");
+        body.setAttribute("aria-label", "Tab content");
+    }
+});
 const updateRootTabsState = register({
     ["rootTabs"]: rootTabs.getAttribute("active") ?? ""
 }, function (values: Record<string, any>) {
