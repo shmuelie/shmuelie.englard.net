@@ -14,28 +14,29 @@ export const projectSections = [
         projects: [
             {
                 "@type": "SoftwareSourceCode",
-                name: "windows-tmux",
-                description: "Windows Terminal Multiplexer (wtmux) — run multiple terminal sessions in one window, split into panes, and detach/reattach so your work keeps running. tmux-compatible config.",
+                name: "Terminal Multiplexer for Windows",
+                description: "A tmux-inspired terminal multiplexer for Windows",
                 url: "https://shmuelie.github.io/windows-tmux/",
                 image: "https://shmuelie.github.io/windows-tmux/assets/og-image.png"
             },
             {
                 "@type": "SoftwareSourceCode",
-                name: "modern-meeter",
-                description: "A modern Fluent Design UI for VoiceMeeter (Basic/Banana/Potato) — full mixer with live level meters, VBAN, MIDI, and a PowerToys Command Palette extension. Self-contained WinUI 3 app on the Microsoft Store.",
-                url: "https://shmuelie.github.io/modern-meeter/"
+                name: "Modern Meeter",
+                description: "A modern Fluent Design WinUI 3 UI for VoiceMeeter — mixer, VBAN, MIDI, and a PowerToys Command Palette extension.",
+                url: "https://shmuelie.github.io/modern-meeter/",
+                image: "https://shmuelie.github.io/modern-meeter/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
-                name: "dev-tunnel-ui",
-                description: "Native WinUI 3 dashboard and system tray companion for Microsoft Dev Tunnels, with an integrated OpenSSH ProxyCommand helper and DSC v3 resource host.",
+                name: "DevTunnel UI",
+                description: "Native WinUI 3 dashboard and system tray companion for Microsoft Dev Tunnels, built directly on the official .NET SDK with Native AOT and zero telemetry.",
                 url: "https://shmuelie.github.io/dev-tunnel-ui/",
                 image: "https://raw.githubusercontent.com/shmuelie/dev-tunnel-ui/main/assets/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
-                name: "winget-local-redirector",
-                description: "Native AOT localhost WinGet REST source hosted in a Windows system-tray app, serving Azure Pipelines build artifacts, Azure Artifacts feeds, and GitHub Releases using local credentials, with DSC v3 support.",
+                name: "WinGet Local Redirector",
+                description: "Localhost Native AOT WinGet REST Source (1.28.0) for Azure Pipelines build artifacts, Azure Artifacts feeds, and GitHub Releases using local Windows credentials.",
                 url: "https://shmuelie.github.io/winget-local-redirector/",
                 image: "https://raw.githubusercontent.com/shmuelie/winget-local-redirector/main/assets/social-preview.png"
             }
@@ -49,14 +50,14 @@ export const projectSections = [
             {
                 "@type": "SoftwareSourceCode",
                 name: "Shmuelie.Dsc",
-                description: "Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Microsoft Desired State Configuration (DSC) v3.",
+                description: "Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.",
                 url: "https://shmuelie.github.io/Shmuelie.Dsc/",
                 image: "https://raw.githubusercontent.com/shmuelie/Shmuelie.Dsc/main/assets/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
                 name: "Shmuelie.MSBuild",
-                description: "Reusable MSBuild tasks and SDKs for archive compression/extraction, NuGet publishing, and multi-app MSIX packaging.",
+                description: "Reusable MSBuild tasks and SDKs for archive compression and extraction, NuGet package publishing, and multi-app MSIX packaging.",
                 url: "https://shmuelie.github.io/Shmuelie.MSBuild/",
                 image: "https://raw.githubusercontent.com/shmuelie/Shmuelie.MSBuild/main/assets/social-preview.png"
             },
@@ -83,15 +84,15 @@ export const projectSections = [
         projects: [
             {
                 "@type": "SoftwareSourceCode",
-                name: "shmuelie-skills",
-                description: "Public portable agent skills grouped into 14 focused plugins for GitHub Copilot, VS Code, Claude, and OpenAI Codex — covering .NET/WinUI 3, MSIX/Store, PowerShell/DSC, CI/GitHub, TypeScript, embedded C++, and homelab workflows.",
+                name: "Shmuelie Copilot Skills",
+                description: "Reusable Agent Plugins 1.0 skills grouped into 14 focused plugins for GitHub Copilot CLI, Copilot app, VS Code, Claude, Codex, and Agent Skills harnesses.",
                 url: "https://shmuelie.github.io/shmuelie-skills/",
                 image: "https://raw.githubusercontent.com/shmuelie/shmuelie-skills/main/assets/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
-                name: "powershell-modules",
-                description: "Independently versioned PowerShell modules for Git, GitHub Copilot CLI, Node.js, .NET, Visual Studio, Dev Tunnels, DSC v3, and general developer tooling.",
+                name: "Shmuelie PowerShell Modules",
+                description: "Independently versioned PowerShell 7.4+ modules for Git, GitHub Copilot CLI, Node.js, .NET, Visual Studio, DSC v3, Dev Tunnels, and developer tooling.",
                 url: "https://shmuelie.github.io/powershell-modules/",
                 image: "https://raw.githubusercontent.com/shmuelie/powershell-modules/main/assets/social-preview.png"
             },
