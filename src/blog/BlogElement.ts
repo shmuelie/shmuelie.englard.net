@@ -2,7 +2,7 @@ import { LitElement, html, css, nothing } from 'https://unpkg.com/lit@3.3.3/inde
 import { customElement, property, state } from 'https://unpkg.com/lit@3.3.3/decorators.js'
 import { unsafeHTML } from 'https://unpkg.com/lit@3.3.3/directives/unsafe-html.js'
 import DOMPurify from 'https://unpkg.com/dompurify@3.5.2/dist/purify.es.mjs'
-import { register, unregister, ProviderCallback } from 'https://unpkg.com/hashed-es6@1.0.3'
+import { register, unregister, ProviderCallback } from 'https://unpkg.com/hashed-es6@2.0.0'
 import { Blog } from '../drop-in-blog/Blog.js'
 import { Post } from '../drop-in-blog/Post.js'
 import { PostSummary } from '../drop-in-blog/PostSummary.js'

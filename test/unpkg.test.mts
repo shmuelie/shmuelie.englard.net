@@ -26,7 +26,7 @@ test('maps a scoped package with a nested subpath', () => {
 });
 
 test('maps a package URL with no subpath to the package root', () => {
-    const result = resolve('https://unpkg.com/hashed-es6@1.0.3', context, failingNext);
+    const result = resolve('https://unpkg.com/hashed-es6@2.0.0', context, failingNext);
     assert.equal(result.url, expectedUrl('hashed-es6'));
 });
 

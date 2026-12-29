@@ -4,7 +4,7 @@ import 'https://unpkg.com/@awesome.me/webawesome@3.16.0/dist/components/tab-pane
 import 'https://unpkg.com/@awesome.me/webawesome@3.16.0/dist/components/card/card.js'
 import 'https://unpkg.com/@awesome.me/webawesome@3.16.0/dist/components/spinner/spinner.js'
 import 'https://unpkg.com/@awesome.me/webawesome@3.16.0/dist/components/icon/icon.js'
-import { register } from 'https://unpkg.com/hashed-es6@1.0.3'
+import { register } from 'https://unpkg.com/hashed-es6@2.0.0'
 import { initThemeToggle, openBlogPostFromQuery } from './index-helpers.js'
 import './blog/BlogElement.js'
 
