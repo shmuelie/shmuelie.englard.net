@@ -39,8 +39,8 @@ importers:
         specifier: 5.0.1
         version: 5.0.1(typescript@5.9.3)
       hashed-es6:
-        specifier: 1.0.3
-        version: 1.0.3
+        specifier: 2.0.0
+        version: 2.0.0
       http-server:
         specifier: 14.1.1
         version: 14.1.1
@@ -851,8 +851,8 @@ packages:
     resolution: {integrity: sha512-l3LCuF6MgDNwTDKkdYGEihYjt5pRPbEg46rtlmnSPlUbgmB8LOIrKJbYYFBSbnPaJexMKtiPO8hmeRjRz2Td+A==}
     engines: {node: '>= 0.4'}
 
-  hashed-es6@1.0.3:
-    resolution: {integrity: sha512-0jn+pN8NUA1ev2RQhOqOzmISElnKwOeCCTGUOHIPoM13rAS+h/6g7XzstTcoBRgAzvfZfFcSgH/XJRjunRT8ZQ==}
+  hashed-es6@2.0.0:
+    resolution: {integrity: sha512-ZGAOQLiEgCp4cEOt2eajL171bA7NpwQpPBzOk4c7d45E+oqGKsmA8kA+qQ8ftQdJ7J46Nj61aBk0b5dWotmEdg==}
 
   hasown@2.0.0:
     resolution: {integrity: sha512-vUptKVTpIJhcczKBbgnS+RtcuYMB8+oNzPK2/Hp3hanz8JmpATdmmgLgSaadVREkDm+e2giHwY3ZRkyjSIDDFA==}
@@ -2529,7 +2529,7 @@ snapshots:
 
   has-symbols@1.0.3: {}
 
-  hashed-es6@1.0.3: {}
+  hashed-es6@2.0.0: {}
 
   hasown@2.0.0:
     dependencies:

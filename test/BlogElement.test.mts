@@ -79,7 +79,7 @@ describe('BlogElement (component)', { skip: !componentTestsSupported }, () => {
         (globalThis as { customElements?: unknown }).customElements = window.customElements;
         // Import after the DOM and resolve hook are in place so Lit can register.
         await import('../src/blog/BlogElement.js');
-        hashed = await import('https://unpkg.com/hashed-es6@1.0.3') as { reset: () => void };
+        hashed = await import('https://unpkg.com/hashed-es6@2.0.0') as { reset: () => void };
     });
 
     beforeEach(async () => {

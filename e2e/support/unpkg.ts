@@ -48,16 +48,51 @@ function packageDir(pkg: string, version: string): string | null {
     return existsSync(pnpm) ? pnpm : null;
 }
 
-/** Resolve the entry file of a package from its `module`/`main` field. */
-function packageEntry(dir: string): string {
+/** Resolve the entry subpath of a package from its `module`/`main` field. */
+function packageEntrySubpath(dir: string): string {
     try {
         const pkgJson = JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf-8'));
         const entry: string | undefined = pkgJson.module ?? pkgJson.main;
         if (entry) {
-            return path.join(dir, entry);
+            return entry.replace(/^\.\//, '');
         }
     } catch { /* fall through to index.js */ }
-    return path.join(dir, 'index.js');
+    return 'index.js';
+}
+
+/** Resolve the entry file of a package from its `module`/`main` field. */
+function packageEntry(dir: string): string {
+    return path.join(dir, packageEntrySubpath(dir));
+}
+
+/**
+ * Resolve a bare `https://unpkg.com/<pkg>@<version>` URL to its canonical entry
+ * URL (`https://unpkg.com/<pkg>@<version>/<entry>`), mirroring unpkg.com's 301
+ * redirect so relative imports inside the entry module (e.g. `./store.js`)
+ * resolve against the entry file's directory rather than the CDN root.
+ */
+function resolveBarePackageRedirect(urlString: string): string | null {
+    let pathname: string;
+    try {
+        const url = new URL(urlString);
+        if (url.hostname !== 'unpkg.com') {
+            return null;
+        }
+        pathname = decodeURIComponent(url.pathname).replace(/^\//, '');
+    } catch {
+        return null;
+    }
+
+    const match = UNPKG_RE.exec(pathname);
+    if (!match || match[3]) {
+        return null;
+    }
+    const [, pkg, version] = match;
+    const dir = packageDir(pkg, version);
+    if (!dir) {
+        return null;
+    }
+    return `https://unpkg.com/${pkg}@${version}/${packageEntrySubpath(dir)}`;
 }
 
 /**
@@ -135,6 +170,19 @@ function contentType(filePath: string): string {
  */
 export async function routeUnpkg(target: Page | BrowserContext): Promise<void> {
     await target.route('https://unpkg.com/**', async (route) => {
+        const redirectUrl = resolveBarePackageRedirect(route.request().url());
+        if (redirectUrl) {
+            await route.fulfill({
+                status: 302,
+                headers: {
+                    location: redirectUrl,
+                    'access-control-allow-origin': '*',
+                    'cache-control': 'no-store'
+                },
+                body: ''
+            });
+            return;
+        }
         const filePath = resolveUnpkgToFile(route.request().url());
         if (!filePath || !existsSync(filePath)) {
             await route.fulfill({
