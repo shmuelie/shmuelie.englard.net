@@ -31,14 +31,14 @@ export const projectSections = [
                 name: "DevTunnel UI",
                 description: "Native WinUI 3 dashboard and system tray companion for Microsoft Dev Tunnels, built directly on the official .NET SDK with Native AOT and zero telemetry.",
                 url: "https://shmuelie.github.io/dev-tunnel-ui/",
-                image: "https://raw.githubusercontent.com/shmuelie/dev-tunnel-ui/main/assets/social-preview.png"
+                image: "https://shmuelie.github.io/dev-tunnel-ui/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
                 name: "WinGet Local Redirector",
                 description: "Localhost Native AOT WinGet REST Source (1.28.0) for Azure Pipelines build artifacts, Azure Artifacts feeds, and GitHub Releases using local Windows credentials.",
                 url: "https://shmuelie.github.io/winget-local-redirector/",
-                image: "https://raw.githubusercontent.com/shmuelie/winget-local-redirector/main/assets/social-preview.png"
+                image: "https://shmuelie.github.io/winget-local-redirector/images/social-preview.png"
             }
         ]
     },
@@ -52,21 +52,21 @@ export const projectSections = [
                 name: "Shmuelie.Dsc",
                 description: "Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.",
                 url: "https://shmuelie.github.io/Shmuelie.Dsc/",
-                image: "https://raw.githubusercontent.com/shmuelie/Shmuelie.Dsc/main/assets/social-preview.png"
+                image: "https://shmuelie.github.io/Shmuelie.Dsc/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
                 name: "Shmuelie.MSBuild",
                 description: "Reusable MSBuild tasks and SDKs for archive compression and extraction, NuGet package publishing, and multi-app MSIX packaging.",
                 url: "https://shmuelie.github.io/Shmuelie.MSBuild/",
-                image: "https://raw.githubusercontent.com/shmuelie/Shmuelie.MSBuild/main/assets/social-preview.png"
+                image: "https://shmuelie.github.io/Shmuelie.MSBuild/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
                 name: "Shmuelie.Zio",
                 description: "Trim-safe, NativeAOT-compatible .NET 10 extensions, custom IFileSystem implementations, and FileSystemGlobbing integration for Zio.",
                 url: "https://shmuelie.github.io/Shmuelie.Zio/",
-                image: "https://raw.githubusercontent.com/shmuelie/Shmuelie.Zio/main/assets/social-preview.png"
+                image: "https://shmuelie.github.io/Shmuelie.Zio/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
@@ -87,14 +87,14 @@ export const projectSections = [
                 name: "Shmuelie Copilot Skills",
                 description: "Reusable Agent Plugins 1.0 skills grouped into 14 focused plugins for GitHub Copilot CLI, Copilot app, VS Code, Claude, Codex, and Agent Skills harnesses.",
                 url: "https://shmuelie.github.io/shmuelie-skills/",
-                image: "https://raw.githubusercontent.com/shmuelie/shmuelie-skills/main/assets/social-preview.png"
+                image: "https://shmuelie.github.io/shmuelie-skills/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
                 name: "Shmuelie PowerShell Modules",
                 description: "Independently versioned PowerShell 7.4+ modules for Git, GitHub Copilot CLI, Node.js, .NET, Visual Studio, DSC v3, Dev Tunnels, and developer tooling.",
                 url: "https://shmuelie.github.io/powershell-modules/",
-                image: "https://raw.githubusercontent.com/shmuelie/powershell-modules/main/assets/social-preview.png"
+                image: "https://shmuelie.github.io/powershell-modules/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
@@ -113,20 +113,23 @@ export const projectSections = [
             {
                 "@type": "SoftwareSourceCode",
                 name: "shieldsio-elements",
-                description: "Custom HTML Elements and helpers for Shields.io.",
-                url: "https://shmuelie.github.io/shieldsio-elements/"
+                description: "Zero-dependency TypeScript ES2020 Web Components and helpers for Shields.io static, dynamic, and Simple Icons badges.",
+                url: "https://shmuelie.github.io/shieldsio-elements/",
+                image: "https://shmuelie.github.io/shieldsio-elements/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
                 name: "hashed-es6",
-                description: "Serialize state from multiple providers using location.hash.",
-                url: "https://shmuelie.github.io/hashed-es6/"
+                description: "TypeScript ES2020 library for serializing application state from multiple independent providers into location.hash.",
+                url: "https://shmuelie.github.io/hashed-es6/",
+                image: "https://shmuelie.github.io/hashed-es6/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
                 name: "microdata-tooling",
-                description: "Provides tooling to help using micro data from TypeScript/JavaScript.",
-                url: "https://shmuelie.github.io/microdata-tooling/"
+                description: "Zero-dependency TypeScript ESM library for reading, parsing, and applying WHATWG HTML Microdata on DOM trees.",
+                url: "https://shmuelie.github.io/microdata-tooling/",
+                image: "https://shmuelie.github.io/microdata-tooling/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
