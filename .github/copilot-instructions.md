@@ -60,7 +60,7 @@ The blog component fetches content from the Drop-in Blog API (`src/drop-in-blog/
 ## Conventions
 
 - **All runtime libraries are listed as `devDependencies`** because they load from CDN in production. There are no `dependencies`.
-- **Import paths in TypeScript** must use full unpkg.com URLs for external packages (e.g., `import { LitElement } from 'https://unpkg.com/lit@3.3.2/index.js'`). Use relative paths with `.js` extensions for internal modules.
+- **Import paths in TypeScript** must use full unpkg.com URLs for external packages (e.g., `import { LitElement } from 'https://unpkg.com/lit@3.3.3/index.js'`). Use relative paths with `.js` extensions for internal modules.
 - **SCSS partials** use `_` prefix and `~` resolves to `node_modules/` via a custom `findFileUrl` importer.
 - **Schema.org microdata** is used for structured data throughout — data files, rendered HTML, and TypeScript interfaces align with Schema.org types defined in `data/schema.d.ts`.
 - **TypeScript** is configured with full strict mode and `experimentalDecorators`.

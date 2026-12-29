@@ -10,7 +10,7 @@ import './blog/BlogElement.js'
 
 // Load decorative Shields.io badge components non-blockingly so a CDN failure
 // cannot prevent theme controls, tab routing, or blog deep-links from booting.
-import('https://unpkg.com/shieldsio-elements@1.1.1').catch(() => {});
+import('https://unpkg.com/shieldsio-elements@1.1.2').catch(() => {});
 
 initThemeToggle(document.querySelector<HTMLButtonElement>("#theme-toggle"));
 

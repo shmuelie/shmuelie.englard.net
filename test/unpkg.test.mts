@@ -15,7 +15,7 @@ function expectedUrl(...parts: string[]): string {
 }
 
 test('maps a simple unpkg package URL to node_modules', () => {
-    const result = resolve('https://unpkg.com/lit@3.3.2/index.js', context, failingNext);
+    const result = resolve('https://unpkg.com/lit@3.3.3/index.js', context, failingNext);
     assert.equal(result.shortCircuit, true);
     assert.equal(result.url, expectedUrl('lit', 'index.js'));
 });
@@ -31,12 +31,12 @@ test('maps a package URL with no subpath to the package root', () => {
 });
 
 test('supports prerelease version suffixes', () => {
-    const result = resolve('https://unpkg.com/lit@3.3.2-pre.1/index.js', context, failingNext);
+    const result = resolve('https://unpkg.com/lit@3.3.3-pre.1/index.js', context, failingNext);
     assert.equal(result.url, expectedUrl('lit', 'index.js'));
 });
 
 test('matches http as well as https', () => {
-    const result = resolve('http://unpkg.com/lit@3.3.2/index.js', context, failingNext);
+    const result = resolve('http://unpkg.com/lit@3.3.3/index.js', context, failingNext);
     assert.equal(result.url, expectedUrl('lit', 'index.js'));
 });
 
