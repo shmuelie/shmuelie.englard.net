@@ -39,6 +39,13 @@ export const projectSections = [
                 description: "Localhost Native AOT WinGet REST Source (1.28.0) for Azure Pipelines build artifacts, Azure Artifacts feeds, and GitHub Releases using local Windows credentials.",
                 url: "https://shmuelie.github.io/winget-local-redirector/",
                 image: "https://shmuelie.github.io/winget-local-redirector/images/social-preview.png"
+            },
+            {
+                "@type": "SoftwareSourceCode",
+                name: "HA Windows",
+                description: "Native WinUI 3 Home Assistant companion app for Windows with 24 device sensors, real-time WebSocket push notifications, location tracking, and system tray integration.",
+                url: "https://shmuelie.github.io/windows-ha-app/",
+                image: "https://shmuelie.github.io/windows-ha-app/images/social-preview.png"
             }
         ]
     },
