@@ -21,7 +21,7 @@ test('maps a simple unpkg package URL to node_modules', () => {
 });
 
 test('maps a scoped package with a nested subpath', () => {
-    const result = resolve('https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/components/tab/tab.js', context, failingNext);
+    const result = resolve('https://unpkg.com/@awesome.me/webawesome@3.16.0/dist/components/tab/tab.js', context, failingNext);
     assert.equal(result.url, expectedUrl('@awesome.me', 'webawesome', 'dist', 'components', 'tab', 'tab.js'));
 });
 
