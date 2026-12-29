@@ -4,7 +4,7 @@ Source code for [shmuelie.englard.net](https://shmuelie.englard.net/).
 
 ## Runtime Dependencies
 
-All runtime libraries load from [unpkg CDN](https://unpkg.com/) in production and from local `node_modules` during development. This means runtime dependencies are listed under `devDependencies` in `package.json`. Source code imports use full unpkg.com URLs (e.g., `https://unpkg.com/lit@3.3.2/index.js`), which are redirected to local packages at build time via `registerHooks()` in `gulp/index.mts`.
+All runtime libraries load from [unpkg CDN](https://unpkg.com/) in production and from local `node_modules` during development. This means runtime dependencies are listed under `devDependencies` in `package.json`. Source code imports use full unpkg.com URLs (e.g., `https://unpkg.com/lit@3.3.3/index.js`), which are redirected to local packages at build time via `registerHooks()` in `gulp/index.mts`.
 
 - [shieldsio-elements](https://shmuelie.github.io/shieldsio-elements/)
 - [hashed-es6](https://shmuelie.github.io/hashed-es6/)
@@ -18,7 +18,7 @@ The website uses [gulp](https://gulpjs.com/) for building. [TypeScript](https://
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v24 LTS)
+- [Node.js](https://nodejs.org/) (v26)
 - [pnpm](https://pnpm.io/)
 
 ### Commands

@@ -3,7 +3,7 @@
 ## Build & Dev Commands
 
 - **Package manager:** pnpm (enforced via `preinstall` script — npm/yarn will fail)
-- **Node.js:** v24 LTS (uses `node:module` `registerHooks` API and native TypeScript stripping for Gulp tasks)
+- **Node.js:** v26 (uses `node:module` `registerHooks` API and native TypeScript stripping for Gulp tasks)
 - **Install:** `pnpm install` (also runs `postinstall` which generates `tsconfig.paths.json`)
 - **Build:** `pnpm build` (runs gulp: clean → TypeScript → Sass → HTML → copy static → blog redirects & sitemap). Pass `SOURCEMAPS=1` to emit JS/CSS `.map` files during local debugging; production builds omit sourcemaps.
 - **Unit & component tests:** `pnpm test` (`node:test` suites under `test/`, compiled via `tsconfig.test.json` into `.test-out/`)

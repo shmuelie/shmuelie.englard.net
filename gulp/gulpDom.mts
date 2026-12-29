@@ -13,13 +13,12 @@ export function gulpDom(mutator: Mutator, options?: ConstructorOptions | null, s
     options = options || {};
 	serialize = serialize || true;
 
-    async function transform(this: any, file: any, encoding: string, callback: Function) {
+    async function transform(file: any) {
 		if (file.isNull()) {
-			return callback(null, file);
+			return file;
 		}
 		if (file.isStream()) {
-			callback(new PluginError(PLUGIN_NAME, "Streaming not supported"));
-            return;
+			throw new PluginError(PLUGIN_NAME, "Streaming not supported");
 		}
 
 		try {
@@ -40,14 +39,11 @@ export function gulpDom(mutator: Mutator, options?: ConstructorOptions | null, s
 					file.contents = Buffer.from(dom.window.document.documentElement.outerHTML)
 				}
 
-				this.push(file);
+				return file;
 			}
-
 		} catch (err) {
-			this.emit("error", new PluginError(PLUGIN_NAME, err as any));
+			throw new PluginError(PLUGIN_NAME, err as any);
 		}
-
-		callback();
 	}
 
 	return through.obj(transform);
