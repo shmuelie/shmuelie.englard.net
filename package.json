@@ -7,8 +7,8 @@
     "devDependencies": {
         "@awesome.me/webawesome": "3.16.0",
         "@playwright/test": "1.66.1",
-        "@types/node": "^22.10.0",
-        "del": "8.0.1",
+        "@types/node": "^26.6.12",
+        "del": "9.0.1",
         "dompurify": "3.5.2",
         "gulp": "5.0.1",
         "gulp-sass": "6.0.1",
@@ -17,30 +17,21 @@
         "gulp-typescript": "5.0.1",
         "hashed-es6": "2.0.0",
         "http-server": "14.1.1",
-        "jsdom": "29.0.1",
+        "jsdom": "31.3.0",
         "jsdom-global": "3.0.2",
         "lit": "3.3.3",
         "microdata-tooling": "1.1.0",
         "plugin-error": "2.0.1",
-        "sass": "1.98.0",
+        "sass": "2.3.0",
         "shieldsio-elements": "1.1.2",
-        "through2": "4.0.2",
+        "through2": "5.0.15",
         "typescript": "5.9.3"
     },
     "displayName": "Shmueli Englard Personal Site",
     "homepage": "shmuelie.englard.net",
     "license": "./LICENSE",
     "name": "static.shmuelie.englard.net",
-    "packageManager": "pnpm@10.34.5",
-    "pnpm": {
-        "ignoredBuiltDependencies": [
-            "@parcel/watcher",
-            "es5-ext",
-            "hashed-es6",
-            "microdata-tooling",
-            "shieldsio-elements"
-        ]
-    },
+    "packageManager": "pnpm@12.31.0",
     "private": true,
     "readme": "./README.md",
     "repository": {
