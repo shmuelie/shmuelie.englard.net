@@ -5,7 +5,7 @@
     ],
     "description": "Personal Website",
     "devDependencies": {
-        "@awesome.me/webawesome": "3.5.0",
+        "@awesome.me/webawesome": "3.16.0",
         "@playwright/test": "1.66.1",
         "@types/node": "^22.10.0",
         "del": "8.0.1",

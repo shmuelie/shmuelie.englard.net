@@ -31,7 +31,7 @@ interface PostInfo {
     schema_article?: string;
 }
 
-const WA_STYLES = 'https://unpkg.com/@awesome.me/webawesome@3.5.0/dist/styles';
+const WA_STYLES = 'https://unpkg.com/@awesome.me/webawesome@3.16.0/dist/styles';
 
 // DropInBlog HTML is owner-authored today, but treat it as untrusted (defense in
 // depth): a compromised CMS account, or a future feature such as comments/guest
