@@ -87,7 +87,7 @@ export const projectSections = [
     {
         id: "automation",
         title: "Shell, Automation & AI Tooling",
-        description: "Agent skills, PowerShell modules, and shell scripts for developer workflows.",
+        description: "Agent skills, PowerShell modules, shell scripts, and editor extensions for developer workflows.",
         projects: [
             {
                 "@type": "SoftwareSourceCode",
@@ -109,6 +109,13 @@ export const projectSections = [
                 description: "Portable Bash ports of Shmuelie PowerShell modules for Git, GitHub Copilot CLI, Dev Tunnels, Node.js, .NET SDK, and Linux/WSL developer tooling.",
                 url: "https://shmuelie.github.io/bash-scripts/",
                 image: "https://shmuelie.github.io/bash-scripts/images/social-preview.png"
+            },
+            {
+                "@type": "SoftwareSourceCode",
+                name: "Embedded Languages",
+                description: "Syntax highlighting and interactive language tooling forwarded from installed providers inside YAML block-scalars and Markdown code blocks in Visual Studio Code.",
+                url: "https://shmuelie.github.io/vscode-embedded-languages/",
+                image: "https://shmuelie.github.io/vscode-embedded-languages/images/social-preview.png"
             }
         ]
     },
