@@ -106,9 +106,9 @@ export const projectSections = [
             {
                 "@type": "SoftwareSourceCode",
                 name: "bash-scripts",
-                description: "A bash port of shmuelie/powershell-modules: Git, GitHub Copilot CLI, Node.js, and general developer tooling.",
-                url: "https://github.com/shmuelie/bash-scripts",
-                image: "https://raw.githubusercontent.com/shmuelie/bash-scripts/main/assets/social-preview.png"
+                description: "Portable Bash ports of Shmuelie PowerShell modules for Git, GitHub Copilot CLI, Dev Tunnels, Node.js, .NET SDK, and Linux/WSL developer tooling.",
+                url: "https://shmuelie.github.io/bash-scripts/",
+                image: "https://shmuelie.github.io/bash-scripts/images/social-preview.png"
             }
         ]
     },
