@@ -2,11 +2,10 @@
     "compilerOptions": {
         "allowUnusedLabels": false,
         "alwaysStrict": true,
-        "downlevelIteration": true,
         "experimentalDecorators": true,
         "forceConsistentCasingInFileNames": true,
         "module": "ES2020",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "noFallthroughCasesInSwitch": true,
         "noImplicitAny": true,
         "noImplicitOverride": true,

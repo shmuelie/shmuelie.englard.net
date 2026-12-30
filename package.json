@@ -14,7 +14,6 @@
         "gulp-sass": "6.0.1",
         "gulp-sourcemaps": "3.0.0",
         "gulp-terser": "2.1.0",
-        "gulp-typescript": "5.0.1",
         "hashed-es6": "2.0.0",
         "http-server": "14.1.1",
         "jsdom": "31.3.0",
@@ -25,7 +24,7 @@
         "sass": "2.3.0",
         "shieldsio-elements": "1.1.2",
         "through2": "5.0.15",
-        "typescript": "5.9.3"
+        "typescript": "7.1.2"
     },
     "displayName": "Shmueli Englard Personal Site",
     "homepage": "shmuelie.englard.net",
