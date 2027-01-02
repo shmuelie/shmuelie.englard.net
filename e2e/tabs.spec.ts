@@ -89,6 +89,48 @@ test('a #/rootTabs/projects hash restores the Projects tab on load', async ({ pa
     await expect(page.locator('wa-tab-panel[name="general"]')).toBeHidden();
 });
 
+test('the Projects tab renders compact multi-column cards on desktop', async ({ page }) => {
+    await installMocks(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    await page.goto('/#/rootTabs/projects');
+    await page.waitForFunction(() => !!customElements.get('wa-tab-group'));
+    await expect(page.locator('wa-tab-panel[name="projects"]')).toBeVisible();
+
+    const firstGridCards = page.locator('wa-tab-panel[name="projects"] > section.projects-section').first().locator('wa-card');
+    const cardCount = await firstGridCards.count();
+    expect(cardCount).toBeGreaterThanOrEqual(4);
+
+    const boxes = [];
+    for (let i = 0; i < cardCount; i++) {
+        const box = await firstGridCards.nth(i).boundingBox();
+        expect(box).not.toBeNull();
+        boxes.push(box!);
+    }
+
+    const firstRowY = boxes[0].y;
+    const firstRowCards = boxes.filter((box) => Math.abs(box.y - firstRowY) < 2);
+    expect(firstRowCards.length).toBeGreaterThanOrEqual(4);
+    for (const box of firstRowCards) {
+        expect(box.width).toBeGreaterThanOrEqual(260);
+        expect(box.width).toBeLessThan(340);
+    }
+
+    const firstMediaBox = await firstGridCards.first().locator('img[slot="media"]').boundingBox();
+    expect(firstMediaBox).not.toBeNull();
+    expect(firstMediaBox!.width / firstMediaBox!.height).toBeCloseTo(2, 1);
+
+    const clampStyles = await firstGridCards.first().locator('p[itemprop="description"]').evaluate((el) => {
+        const styles = getComputedStyle(el);
+        return {
+            webkitLineClamp: styles.webkitLineClamp,
+            overflow: styles.overflow,
+        };
+    });
+    expect(clampStyles.webkitLineClamp).toBe('3');
+    expect(clampStyles.overflow).toBe('hidden');
+});
+
 // Regression guard: the tab body must scroll internally within the card, so a
 // tall panel (like Projects) never spills past the card and forces the whole
 // page to scroll. Uses a short viewport to guarantee the content overflows.
