@@ -87,7 +87,7 @@ export const projectSections = [
     {
         id: "automation",
         title: "Shell, Automation & AI Tooling",
-        description: "Agent skills, PowerShell modules, shell scripts, and editor extensions for developer workflows.",
+        description: "Agent skills, PowerShell modules, shell scripts, dotfiles, and editor extensions for developer workflows.",
         projects: [
             {
                 "@type": "SoftwareSourceCode",
@@ -109,6 +109,13 @@ export const projectSections = [
                 description: "Portable Bash ports of Shmuelie PowerShell modules for Git, GitHub Copilot CLI, Dev Tunnels, Node.js, .NET SDK, and Linux/WSL developer tooling.",
                 url: "https://shmuelie.github.io/bash-scripts/",
                 image: "https://shmuelie.github.io/bash-scripts/images/social-preview.png"
+            },
+            {
+                "@type": "SoftwareSourceCode",
+                name: "shmuelie/environment",
+                description: "Cross-platform dotfiles, shell profiles, Microsoft DSC v3 configurations, and developer tool setups for Linux/WSL and Windows.",
+                url: "https://shmuelie.github.io/environment/",
+                image: "https://shmuelie.github.io/environment/images/social-preview.png"
             },
             {
                 "@type": "SoftwareSourceCode",
