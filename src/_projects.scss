@@ -1,5 +1,5 @@
 wa-tab-panel[name="projects"] > section {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 wa-tab-panel[name="projects"] > section:last-child {
@@ -8,7 +8,7 @@ wa-tab-panel[name="projects"] > section:last-child {
 
 wa-tab-panel[name="projects"] > section > h2 {
     font-size: var(--wa-font-size-xl);
-    margin: 0 0 12px;
+    margin: 0 0 10px;
 }
 
 wa-tab-panel[name="projects"] > section > h2:has(+ p.section-description) {
@@ -16,24 +16,28 @@ wa-tab-panel[name="projects"] > section > h2:has(+ p.section-description) {
 }
 
 wa-tab-panel[name="projects"] > section > p.section-description {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--wa-color-text-quiet);
 }
 
 wa-tab-panel[name="projects"] > section > div.projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
 }
 
 wa-tab-panel[name="projects"] wa-card {
-    --spacing: 16px;
+    --spacing: 12px;
     color: var(--wa-color-text-normal);
     height: 100%;
 }
 
 wa-tab-panel[name="projects"] wa-card::part(body) {
     flex: 1;
+}
+
+wa-tab-panel[name="projects"] wa-card::part(footer) {
+    padding-block: 8px;
 }
 
 wa-tab-panel[name="projects"] wa-card img[slot="media"] {
@@ -46,23 +50,32 @@ wa-tab-panel[name="projects"] wa-card img[slot="media"] {
 }
 
 wa-tab-panel[name="projects"] wa-card h3 {
-    font-size: var(--wa-font-size-l);
+    font-size: var(--wa-font-size-m);
     line-height: var(--wa-line-height-condensed);
     font-weight: 600;
-    margin: 0 0 8px;
+    margin: 0 0 4px;
 }
 
 wa-tab-panel[name="projects"] wa-card p {
     margin: 0;
+    font-size: var(--wa-font-size-s);
     color: var(--wa-color-text-quiet);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+wa-tab-panel[name="projects"] wa-card a[slot="footer"] {
+    font-size: var(--wa-font-size-s);
 }
 
 @media (max-width: 480px) {
     wa-tab-panel[name="projects"] wa-card {
-        --spacing: 12px;
+        --spacing: 10px;
     }
 
     wa-tab-panel[name="projects"] > section > div.projects-grid {
-        gap: 12px;
+        gap: 10px;
     }
 }
